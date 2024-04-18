@@ -7,7 +7,30 @@ import {
   DIGITAL_SOUND,
 } from "../constants";
 
-const initialState = {
+// Função para carregar o estado inicial da store do localStorage
+const loadState = () => {
+  try {
+    const serializedState = localStorage.getItem("timerState");
+    if (serializedState === null) {
+      return undefined;
+    }
+    return JSON.parse(serializedState);
+  } catch (error) {
+    return undefined;
+  }
+};
+
+// Função para salvar o estado da store no localStorage
+export const saveTimerState = (state) => {
+  try {
+    const serializedState = JSON.stringify(state);
+    localStorage.setItem("timerState", serializedState);
+  } catch {
+    // Ignore write errors
+  }
+};
+
+const initialState = loadState() || {
   mode: POMODORO,
   round: 1,
   autoBreaks: false,

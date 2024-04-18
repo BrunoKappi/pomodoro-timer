@@ -5,6 +5,7 @@ import { useSelector } from "react-redux";
 import clsx from "clsx";
 
 function App() {
+  
   const mode = useSelector((state) => state.timer.mode);
 
   return (
