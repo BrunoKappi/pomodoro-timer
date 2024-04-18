@@ -9,13 +9,13 @@ import { getStorage } from "firebase/storage";
 // Your web app's Firebase configuration
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
-  apiKey: "AIzaSyBoB-YoBzLEheKfHVkRNLMjctiBzW-OC8o",
-  authDomain: "bkappi-pomodoro.firebaseapp.com",
-  projectId: "bkappi-pomodoro",
-  storageBucket: "bkappi-pomodoro.appspot.com",
-  messagingSenderId: "319518878745",
-  appId: "1:319518878745:web:6679c76c54d400a7bd4e88",
-  measurementId: "G-6TEX8P5PND",
+  apiKey: process.env.REACT_APP_APIKEY,
+  authDomain: process.env.REACT_APP_AUTHDOMAIN,
+  projectId: process.env.REACT_APP_PROJECTID,
+  storageBucket: process.env.REACT_APP_STORAGEBUCKET,
+  messagingSenderId: process.env.REACT_APP_MESSAGINGSENDERID,
+  appId: process.env.REACT_APP_APPID,
+  measurementId: process.env.REACT_APP_MEASUREMENTID,
 };
 
 // Initialize Firebase
