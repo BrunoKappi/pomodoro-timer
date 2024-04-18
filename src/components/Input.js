@@ -12,6 +12,7 @@ export default function Input({
   value,
   onChange,
   onBlur,
+  
 }) {
   return (
     <div className={clsx(classes.container, className)}>

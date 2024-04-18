@@ -58,6 +58,12 @@ const initialState = loadState() || {
       time: 15,
     },
   },
+  user: {
+    uid: "",
+    email: "",
+    photoURL: "",
+    displayName: "",
+  },
 };
 
 export const timerSlice = createSlice({
@@ -70,9 +76,18 @@ export const timerSlice = createSlice({
     incrementRound: (state) => {
       state.round += 1;
     },
-    updateModeTime: (state, action) => {
+    updateModeTime: (state, action) => { 
       const { mode, time } = action.payload;
       state.modes[mode].time = time;
+    },
+    setUser: (state, action) => {
+      const { uid, email, photoURL, displayName } = action.payload;
+      state.user = {
+        uid: uid,
+        email: email,
+        photoURL: photoURL,
+        displayName: displayName,
+      };
     },
     toggleAutoBreaks: (state) => {
       state.autoBreaks = !state.autoBreaks;
@@ -113,6 +128,7 @@ export const {
   setAlarmRepeat,
   setTickingSound,
   setTickingVolume,
+  setUser
 } = timerSlice.actions;
 
 export default timerSlice.reducer;

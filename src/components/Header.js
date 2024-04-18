@@ -6,6 +6,11 @@ import classes from "./Header.module.css";
 import Menu, { MenuItem } from "./Menu";
 import GoogleLogo from "../assets/google-black.png";
 import EmailLogo from "../assets/envelope-black.png";
+import LogoutIcon from "../assets/logout.png";
+import CreateAccontIcon from "../assets/createAccount.png";
+import { logout, signInWithGoogle } from "../firebase/auth";
+import { connect } from "react-redux";
+import getEmailPrefix from "../utils/getEmailPrefix";
 
 function Button({ icon, children, onClick }) {
   return (
@@ -16,16 +21,32 @@ function Button({ icon, children, onClick }) {
   );
 }
 
-export default function Header() {
-  const renderMenuButton = useCallback(
-    (onClick) => (
-      <Button icon="account_circle" onClick={onClick}>
-        Login
-      </Button>
-    ),
-    []
+const Header = (props) => {
+  const GetName = () => {
+    if (props?.timerSlice?.user?.displayName)
+      return props?.timerSlice?.user?.displayName;
+    else if (
+      !props?.timerSlice?.user?.displayName &&
+      props?.timerSlice?.user?.uid
+    )
+      return getEmailPrefix(props?.timerSlice?.user?.email);
+    else return "Login";
+  };
+  //console.log("HEADER", props.timerSlice);
+
+  const renderMenuButton = (onClick) => (
+    <Button icon="account_circle" onClick={onClick}>
+      {GetName()}
+    </Button>
   );
-  const loginWithGoogle = useCallback(() => console.log("Google"), []);
+
+  const loginWithGoogle = async () => {
+    signInWithGoogle()
+      .then((result) => {})
+      .catch((error) => {
+        //console.log(error);
+      });
+  };
 
   return (
     <header className={classes.container}>
@@ -44,16 +65,37 @@ export default function Header() {
           </li>
           <li>
             <Menu menuButton={renderMenuButton}>
-              <MenuItem src={GoogleLogo} onClick={loginWithGoogle}>
-                Login with Google
-              </MenuItem>
-              <Link to="/login">
-                <MenuItem src={EmailLogo}>Login with Email</MenuItem>
-              </Link>
+              {!props.timerSlice.user.uid && (
+                <>
+                  <MenuItem src={GoogleLogo} onClick={loginWithGoogle}>
+                    Login with Google
+                  </MenuItem>
+                  <Link to="/login">
+                    <MenuItem src={EmailLogo}>Login with Email</MenuItem>
+                  </Link>
+                  <Link to="/register">
+                    <MenuItem src={CreateAccontIcon}>Create Account</MenuItem>
+                  </Link>
+                </>
+              )}
+
+              {props.timerSlice.user.uid && (
+                <MenuItem src={LogoutIcon} onClick={logout}>
+                  Logout
+                </MenuItem>
+              )}
             </Menu>
           </li>
         </ul>
       </div>
     </header>
   );
-}
+};
+
+const ConnectedHeader = connect((state) => {
+  return {
+    timerSlice: state.timer,
+  };
+})(Header);
+
+export default ConnectedHeader;

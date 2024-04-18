@@ -11,7 +11,7 @@ export const Title = ({ children }) => (
 export const NoData = () => (
   <div className={classes.noData}>
     <p className={classes.note}>
-      * This report will be available when you are logged in
+     ** The reports are still under development.
     </p>
   </div>
 );

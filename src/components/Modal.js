@@ -15,7 +15,7 @@ export default function Modal({ children, className }) {
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (modalRef.current && !modalRef.current.contains(event.target)) {
-        history.goBack();
+        history.push("../");
       }
     };
     document.addEventListener("mousedown", handleClickOutside);

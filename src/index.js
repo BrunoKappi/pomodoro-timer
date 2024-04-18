@@ -8,6 +8,7 @@ import Settings from "./components/Settings";
 import Report from "./components/Report";
 import EmailLogin from "./components/EmailLogin";
 import store from "./redux/store";
+import EmailRegister from "./components/EmailRegister";
 
 function Main() {
   return (
@@ -20,6 +21,9 @@ function Main() {
         </Switch>
         <Route path="/login">
           <EmailLogin />
+        </Route>
+        <Route path="/register">
+          <EmailRegister />
         </Route>
         <Route path="/settings">
           <Settings />

@@ -6,6 +6,7 @@
 
 .table {
   display: flex;
+  flex-direction: column;
   flex-grow: 1;
 }
 
@@ -20,6 +21,12 @@
   border-bottom: 0.0625rem solid rgb(235, 235, 235);
 }
 
+.DataRow {
+  display: flex;
+  flex-grow: 1;
+  justify-content: space-between;  
+}
+
 .header {
   width: 100%;
   text-align: start;
@@ -27,4 +34,15 @@
   text-transform: uppercase;
   color: rgb(163, 163, 163);
   font-weight: 600;
+  
+}
+
+.cell {
+  width: 100%;
+  text-align: start;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: rgb(163, 163, 163);
+  font-weight: 600;
+  padding-top: .5rem;
 }

@@ -18,7 +18,7 @@ const CardList = () => (
     <div className={classes.cards}>
       <Card icon="schedule" label="hours focused" />
       <Card icon="date_range" label="days accessed" />
-      <Card icon="whatshot" label="day streak" />
+      <Card icon="whatshot" label="day streak" value=""/>
     </div>
   </div>
 );

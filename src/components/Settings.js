@@ -67,8 +67,7 @@ const Row = ({ children, right, margin }) => (
       classes.row,
       right && classes.right,
       margin && classes.marginTop
-    )}
-  >
+    )}>
     {children}
   </div>
 );
