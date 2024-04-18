@@ -38,8 +38,7 @@ const SecondaryButton = ({ children, active, onClick }) => {
       className={clsx(
         classes.secondaryButton,
         active && classes.secondaryActive
-      )}
-    >
+      )}>
       {children}
     </button>
   );
@@ -52,8 +51,7 @@ const PrimaryButton = ({ active, onClick, color }) => (
       classes.primaryButton,
       active && classes.primaryActive,
       color
-    )}
-  >
+    )}>
     {active ? STOP : START}
   </button>
 );
@@ -170,6 +168,7 @@ export default function Timer() {
   );
 
   const confirmNext = useCallback(() => {
+    console.log("confirmNext");
     confirmAction(next);
   }, [confirmAction, next]);
 
@@ -200,8 +199,7 @@ export default function Timer() {
                 key={id}
                 active={id === mode}
                 id={id}
-                onClick={() => confirmJump(id)}
-              >
+                onClick={() => confirmJump(id)}>
                 {label}
               </SecondaryButton>
             ))}

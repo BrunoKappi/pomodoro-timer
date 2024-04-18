@@ -2,7 +2,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 
 export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
   const timerId = useRef(null);
-  const time = minutes * 60;
+  //const time = minutes * 60;
+  const [time, settime] = useState(minutes * 60);
   const [progress, setProgress] = useState(0);
   const [timeLeft, setTime] = useState(time);
   const [ticking, setTicking] = useState(false);
@@ -13,6 +14,7 @@ export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
   };
 
   const tick = useCallback(() => {
+    //console.log("COUNT", timeLeft, progress, ticking);
     if (timeLeft > 0) {
       setTime(timeLeft - 1);
       setProgress((count) => count + 1);
@@ -52,7 +54,12 @@ export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
     setTicking(false);
     setProgress(0);
     onStop?.();
+    console.log("RESET");
   }, [onStop]);
+
+  useEffect(() => {
+    settime(minutes * 60);
+  }, [minutes]);
 
   return {
     start,
