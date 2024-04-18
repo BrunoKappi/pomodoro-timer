@@ -7,6 +7,7 @@ import Menu, { MenuItem } from "./Menu";
 import GoogleLogo from "../assets/google-black.png";
 import EmailLogo from "../assets/envelope-black.png";
 import LogoutIcon from "../assets/logout.png";
+import LoginIcon from "../assets/login.png";
 import CreateAccontIcon from "../assets/createAccount.png";
 import { logout, signInWithGoogle } from "../firebase/auth";
 import { connect } from "react-redux";
@@ -67,11 +68,13 @@ const Header = (props) => {
             <Menu menuButton={renderMenuButton}>
               {!props.timerSlice.user.uid && (
                 <>
-                  <MenuItem src={GoogleLogo} onClick={loginWithGoogle}>
-                    Login with Google
-                  </MenuItem>
+                  {1 !== 1 && (
+                    <MenuItem src={GoogleLogo} onClick={loginWithGoogle}>
+                      Login with Google
+                    </MenuItem>
+                  )}
                   <Link to="/login">
-                    <MenuItem src={EmailLogo}>Login with Email</MenuItem>
+                    <MenuItem src={LoginIcon}>Login</MenuItem>
                   </Link>
                   <Link to="/register">
                     <MenuItem src={CreateAccontIcon}>Create Account</MenuItem>

@@ -11,6 +11,11 @@ import store from "./redux/store";
 import EmailRegister from "./components/EmailRegister";
 
 function Main() {
+
+
+  const apiUrl = process.env.REACT_APP_API_URL;
+  console.log('ENV',apiUrl); // Saída: http://api.example.com
+
   return (
     <Provider store={store}>
       <Router basename={process.env.PUBLIC_URL}>

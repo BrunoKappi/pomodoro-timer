@@ -3,9 +3,13 @@ import Modal from "./Modal";
 import Input from "./Input";
 import classes from "./EmailRegister.module.css";
 import Button from "./Button";
-import { registerUserWithEmailAndPassword } from "../firebase/auth";
+import {
+  registerUserWithEmailAndPassword,
+  signInWithGoogle,
+} from "../firebase/auth";
 import { Link } from "react-router-dom";
 import { useHistory } from "react-router";
+import store from "../redux/store";
 
 //    "react-router-dom": "^5.3.4",
 
@@ -16,6 +20,10 @@ export default function EmailRegister() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [Message, setMessage] = useState("");
+
+  if (store.getState()?.timer?.user?.uid) {
+    history.push("../");
+  }
 
   const handleRegister = () => {
     if (email && password && confirmPassword && password === confirmPassword) {
@@ -69,6 +77,20 @@ export default function EmailRegister() {
     }
   };
 
+  const loginWithGoogle = async () => {
+    signInWithGoogle()
+      .then((result) => {
+        setMessage("User registered successfully");
+        setTimeout(() => {
+          setMessage("");
+          history.push("../");
+        }, 3000);
+      })
+      .catch((error) => {
+        //console.log(error);
+      });
+  };
+
   return (
     <Modal className={classes.modal}>
       <div className={classes.container}>
@@ -105,6 +127,9 @@ export default function EmailRegister() {
           <Button icon="person" onClick={handleRegister}>
             Create Account
           </Button>
+        </div>
+        <div onClick={loginWithGoogle} className={classes.GoogleButton}>
+          <span>Register with Google</span>
         </div>
       </div>
     </Modal>

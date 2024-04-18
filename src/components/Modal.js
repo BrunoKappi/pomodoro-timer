@@ -9,7 +9,7 @@ export default function Modal({ children, className }) {
   const history = useHistory();
   const back = (e) => {
     e.stopPropagation();
-    history.goBack();
+    history.push("../");
   };
 
   useEffect(() => {

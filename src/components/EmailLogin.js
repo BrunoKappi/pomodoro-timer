@@ -3,18 +3,27 @@ import Modal from "./Modal";
 import Input from "./Input";
 import classes from "./EmailLogin.module.css";
 import Button from "./Button";
-import { logiWithEmailAndPassword } from "../firebase/auth";
+import { logiWithEmailAndPassword, signInWithGoogle } from "../firebase/auth";
 import { Link } from "react-router-dom";
+import { useHistory } from "react-router";
+import store from "../redux/store";
 
 export default function EmailLogin() {
+  const history = useHistory();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [Erro, setErro] = useState("");
 
+  if (store.getState()?.timer?.user?.uid) {
+    history.push("../");
+  }
+
   const handleLogin = () => {
     if (email && password) {
       logiWithEmailAndPassword(email.toLocaleLowerCase(), password)
-        .then(() => {})
+        .then(() => {
+          history.push("../");
+        })
         .catch((error) => {
           setErro("email ou Senha incorretos");
           setTimeout(() => {
@@ -22,6 +31,16 @@ export default function EmailLogin() {
           }, 3000);
         });
     }
+  };
+
+  const loginWithGoogle = async () => {
+    signInWithGoogle()
+      .then((result) => {
+        history.push("../");
+      })
+      .catch((error) => {
+        //console.log(error);
+      });
   };
 
   return (
@@ -56,6 +75,10 @@ export default function EmailLogin() {
           <Button icon="login" onClick={handleLogin}>
             Login
           </Button>
+        </div>
+
+        <div onClick={loginWithGoogle} className={classes.GoogleButton}>
+          <span>Login with Google</span>
         </div>
       </div>
     </Modal>
