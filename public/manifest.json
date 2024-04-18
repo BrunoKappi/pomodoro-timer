@@ -1,6 +1,6 @@
 {
-  "short_name": "Pomofocus",
-  "name": "Pomodoro Timer - Pomofocus",
+  "short_name": "pomodoro",
+  "name": "Pomodoro Timer - pomodoro",
   "icons": [
     {
       "src": "favicon.ico",

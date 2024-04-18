@@ -1,10 +1,10 @@
-# Pomofocus Clone
+# pomodoro Clone
 
 > Pomodoro Timer
 
 ![screenshot](./app_screenshot.png)
 
-Pomofocus is a customizable pomodoro timer that works on desktop & mobile browser. The aim of this app is to help you focus on any task you are working on, such as study, writing, or coding. This app is inspired by Pomodoro Technique which is a time management method developed by Francesco Cirillo.
+pomodoro is a customizable pomodoro timer that works on desktop & mobile browser. The aim of this app is to help you focus on any task you are working on, such as study, writing, or coding. This app is inspired by Pomodoro Technique which is a time management method developed by Francesco Cirillo.
 
 ## Features
 
@@ -20,7 +20,7 @@ Pomofocus is a customizable pomodoro timer that works on desktop & mobile browse
 
 ## Live Demo
 
-[Live Demo Link](https://pomodo-dragon.netlify.app/)
+[Live Demo Link](https://pomodoro.bkappi.com)
 
 ## Getting Started
 
@@ -34,8 +34,8 @@ To get a local copy up and running follow these simple example steps.
 ### Setup
 
 ```bash
-git clone https://github.com/usmansbk/pomofocus.git
-cd ./pomofocus
+git clone https://github.com/BrunoKappi/Pomodoro.git
+cd ./pomodoro
 ```
 
 ### Install
@@ -64,10 +64,10 @@ yarn test
 
 ## Authors
 
-👤 **Babakolo Usman Suleiman**
+👤 **Bruno Kappi de Matos**
 
-- GitHub: [@usmansbk](https://github.com/usmansbk)
-- LinkedIn: [LinkedIn](https://www.linkedin.com/in/usmansbk/)
+- GitHub: [@brunokappi](https://github.com/brunokappi)
+- LinkedIn: [LinkedIn](https://www.linkedin.com/in/brunokappi/)
 
 ## 🤝 Contributing
 
@@ -79,6 +79,3 @@ Feel free to check the [issues page](../../issues/).
 
 Give a ⭐️ if you like this project!
 
-## Acknowledgments
-
-- [Pomofocus](https://pomofocus.io/app)
