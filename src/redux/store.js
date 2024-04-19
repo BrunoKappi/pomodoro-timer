@@ -10,7 +10,7 @@ const store = configureStore({
 
 // Função para registrar mudanças na store no console
 const logChanges = () => {
- // console.log("LOG STORE", store.getState().timer); 
+ console.log("LOG STORE", store.getState().timer); 
   //saveTimerState(store.getState().timer);
 
   if (!store.getState().timer.user.uid)
