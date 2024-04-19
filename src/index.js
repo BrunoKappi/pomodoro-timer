@@ -9,11 +9,10 @@ import Report from "./components/Report";
 import EmailLogin from "./components/EmailLogin";
 import store from "./redux/store";
 import EmailRegister from "./components/EmailRegister";
-
+import Forgot from "./components/Forgot";
 
 function Main() {
   const apiUrl = process.env.REACT_APP_API_URL;
-
 
   return (
     <Provider store={store}>
@@ -28,6 +27,9 @@ function Main() {
         </Route>
         <Route path="/register">
           <EmailRegister />
+        </Route>
+        <Route path="/forgot">
+          <Forgot />
         </Route>
         <Route path="/settings">
           <Settings />

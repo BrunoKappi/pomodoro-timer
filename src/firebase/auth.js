@@ -87,6 +87,7 @@ export const mudarSenha = async (novaSenha) => {
 };
 
 export const resetarSenha = async (email) => {
+  console.log("RESET DE SENHA")
   return sendPasswordResetEmail(auth, email);
 };
 

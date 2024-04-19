@@ -25,7 +25,7 @@ export default function EmailLogin() {
           history.push("../");
         })
         .catch((error) => {
-          setErro("email ou Senha incorretos");
+          setErro("Email or password incorrect");
           setTimeout(() => {
             setErro("");
           }, 3000);
@@ -69,6 +69,10 @@ export default function EmailLogin() {
         </div>
         <Link to="/register">
           <h5 className={classes.link}>Create Account</h5>
+        </Link>
+
+        <Link to="/forgot">
+          <h5 className={classes.link}>Forgot your Password?</h5>
         </Link>
 
         <div className={classes.button}>
