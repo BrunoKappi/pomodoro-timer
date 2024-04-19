@@ -78,8 +78,6 @@ const Timer = () => {
     autoBreaks,
   } = useSelector((state) => state.timer);
 
-
-
   const { ticking, start, stop, reset, timeLeft, progress, seconds } =
     useCountdown({
       minutes: modes[mode].time,
@@ -175,7 +173,7 @@ const Timer = () => {
   );
 
   const confirmNext = useCallback(() => {
-   // console.log("confirmNext");
+    // console.log("confirmNext");
     confirmAction(next);
   }, [confirmAction, next]);
 
@@ -251,7 +249,7 @@ const Timer = () => {
             </div>
           </div>
         </div>
-        <div className={classes.counter}>#{round} rounds</div>
+        <div className={classes.counter}>#{round} pomodoros</div>
         {/* <div className={classes.counter}>Seconds{seconds}</div> */}
         <footer className={classes.footer}>
           {mode === POMODORO ? TIME_TO_FOCUS : TIME_FOR_A_BREAK}
