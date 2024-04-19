@@ -32,6 +32,7 @@
   background-color: transparent;
   cursor: pointer;
   width: 100%;
+  font-family: 'Kanit';
 }
 
 .menuItem:hover {

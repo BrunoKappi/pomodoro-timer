@@ -251,8 +251,8 @@ const Timer = () => {
             </div>
           </div>
         </div>
-        <div className={classes.counter}>#{round}</div>
-        <div className={classes.counter}>Seconds{seconds}</div>
+        <div className={classes.counter}>#{round} rounds</div>
+        {/* <div className={classes.counter}>Seconds{seconds}</div> */}
         <footer className={classes.footer}>
           {mode === POMODORO ? TIME_TO_FOCUS : TIME_FOR_A_BREAK}
         </footer>

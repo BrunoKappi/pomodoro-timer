@@ -35,6 +35,7 @@ const CardList = ({ timer }) => {
           value={timer?.daysAccessed}
         />
         <Card icon="whatshot" label="day streak" value={timer?.dayStreak} />
+        <Card icon="cached" label="total pomodoros" value={timer?.round} />
       </div>
     </div>
   );
