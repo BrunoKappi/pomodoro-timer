@@ -10,11 +10,10 @@ import EmailLogin from "./components/EmailLogin";
 import store from "./redux/store";
 import EmailRegister from "./components/EmailRegister";
 
+
 function Main() {
-
-
   const apiUrl = process.env.REACT_APP_API_URL;
-  console.log('ENV',apiUrl); // Saída: http://api.example.com
+
 
   return (
     <Provider store={store}>
@@ -41,9 +40,4 @@ function Main() {
   );
 }
 
-ReactDOM.render(
-  <React.StrictMode>
-    <Main />
-  </React.StrictMode>,
-  document.getElementById("root")
-);
+ReactDOM.render(<Main />, document.getElementById("root"));

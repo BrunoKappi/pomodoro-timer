@@ -11,7 +11,6 @@ import { Link } from "react-router-dom";
 import { useHistory } from "react-router";
 import store from "../redux/store";
 
-//    "react-router-dom": "^5.3.4",
 
 export default function EmailRegister() {
   const history = useHistory();
@@ -25,26 +24,29 @@ export default function EmailRegister() {
     history.push("../");
   }
 
+
+
   const handleRegister = () => {
     if (email && password && confirmPassword && password === confirmPassword) {
       registerUserWithEmailAndPassword(email.toLocaleLowerCase(), password)
-        .then(() => {
+        .then(async () => {
           // Registro bem-sucedido, você pode redirecionar o usuário ou fazer outra ação aqui
           setMessage("User registered successfully");
+
           setTimeout(() => {
             history.push("../");
           }, 3000);
         })
         .catch((error) => {
-          //console.log(error);
-          if (error.code.includes("password")) {
+          console.log(error);
+          if (error?.code?.includes("password")) {
             setError("A senha deve ter pelo menos 6 caracteres");
             setTimeout(() => {
               setError("");
             }, 3000);
             return;
           }
-          if (error.code.includes("already-in-use")) {
+          if (error?.code?.includes("already-in-use")) {
             setError("User already registered, redirecting to Login...");
 
             setTimeout(() => {
@@ -54,7 +56,7 @@ export default function EmailRegister() {
 
             return;
           }
-          if (error.code.includes("invalid-email")) {
+          if (error?.code?.includes("invalid-email")) {
             setError("Invalid Email");
 
             setTimeout(() => {

@@ -23,7 +23,10 @@ import {
   BELL_SOUND,
   DIGITAL_SOUND,
   FAST_TICKING,
+  LONG_BREAK,
   NO_SOUND,
+  POMODORO,
+  SHORT_BREAK,
   SLOW_TICKING,
 } from "../constants";
 
@@ -101,7 +104,7 @@ export default function Settings() {
             <Item col>
               <Label>Time (minutes)</Label>
               <div className={classes.inputsRow}>
-                {Object.values(modes).map(({ id, label, time }) => (
+                {/* {Object.values(modes).map(({ id, label, time }) => (
                   <Input
                     key={id}
                     className={classes.smallInput}
@@ -115,7 +118,58 @@ export default function Settings() {
                     type="number"
                     value={time}
                   />
-                ))}
+                ))} */}
+
+                <Input
+                  key={modes[POMODORO].id}
+                  className={classes.smallInput}
+                  onChange={(e) => {
+                    dispatch(
+                      updateModeTime({
+                        mode: modes[POMODORO].id,
+                        time: e.target.value,
+                      })
+                    );
+                  }}
+                  min={1}
+                  label={modes[POMODORO].label}
+                  type="number"
+                  value={modes[POMODORO].time}
+                />
+
+                <Input
+                  key={modes[SHORT_BREAK].id}
+                  className={classes.smallInput}
+                  onChange={(e) => {
+                    dispatch(
+                      updateModeTime({
+                        mode: modes[SHORT_BREAK].id,
+                        time: e.target.value,
+                      })
+                    );
+                  }}
+                  min={1}
+                  label={modes[SHORT_BREAK].label}
+                  type="number"
+                  value={modes[SHORT_BREAK].time}
+                />
+
+                <Input
+                  key={modes[LONG_BREAK].id}
+                  className={classes.smallInput}
+                  onChange={(e) => {
+                    dispatch(
+                      updateModeTime({
+                        mode: modes[LONG_BREAK].id,
+                        time: e.target.value,
+                      })
+                    );
+                  }}
+                  min={1}
+                  label={modes[LONG_BREAK].label}
+                  type="number"
+                  value={modes[LONG_BREAK].time}
+                />
               </div>
             </Item>
             <Item>

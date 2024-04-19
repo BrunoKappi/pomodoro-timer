@@ -151,6 +151,8 @@ export default function Timer() {
     }
   }, [dispatch, jumpTo, mode, autoPomodoros, autoBreaks, start]);
 
+  //console.log("MPDES", modes);
+
   const confirmAction = useCallback(
     (cb) => {
       let allowed = true;
@@ -194,7 +196,7 @@ export default function Timer() {
       <div className={classes.container}>
         <div className={classes.content}>
           <ul>
-            {Object.values(modes).map(({ id, label }) => (
+            {/* {Object.values(modes).map(({ id, label }) => (
               <SecondaryButton
                 key={id}
                 active={id === mode}
@@ -202,7 +204,31 @@ export default function Timer() {
                 onClick={() => confirmJump(id)}>
                 {label}
               </SecondaryButton>
-            ))}
+            ))} */}
+
+            <SecondaryButton
+              key={modes[POMODORO].id}
+              active={modes[POMODORO].id === mode}
+              id={modes[POMODORO].id}
+              onClick={() => confirmJump(modes[POMODORO].id)}>
+              {modes[POMODORO].label}
+            </SecondaryButton>
+
+            <SecondaryButton
+              key={modes[SHORT_BREAK].id}
+              active={modes[SHORT_BREAK].id === mode}
+              id={modes[SHORT_BREAK].id}
+              onClick={() => confirmJump(modes[SHORT_BREAK].id)}>
+              {modes[SHORT_BREAK].label}
+            </SecondaryButton>
+
+            <SecondaryButton
+              key={modes[LONG_BREAK].id}
+              active={modes[LONG_BREAK].id === mode}
+              id={modes[LONG_BREAK].id}
+              onClick={() => confirmJump(modes[LONG_BREAK].id)}>
+              {modes[LONG_BREAK].label}
+            </SecondaryButton>
           </ul>
           <div className={classes.time}>{formatTime(timeLeft)}</div>
           <div className={classes.actionButtons}>

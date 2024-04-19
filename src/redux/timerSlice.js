@@ -6,9 +6,10 @@ import {
   SLOW_TICKING,
   DIGITAL_SOUND,
 } from "../constants";
+import { CreateUserPomodoro } from "../firebase/metodos";
 
 // Função para carregar o estado inicial da store do localStorage
-const loadState = () => {
+export const loadState = () => {
   try {
     const serializedState = localStorage.getItem("timerState");
     if (serializedState === null) {
@@ -16,9 +17,11 @@ const loadState = () => {
     }
     return JSON.parse(serializedState);
   } catch (error) {
-    return undefined;
+    return initialState;
   }
 };
+
+
 
 // Função para salvar o estado da store no localStorage
 export const saveTimerState = (state) => {
@@ -41,6 +44,7 @@ const initialState = loadState() || {
   alarmRepeat: 1,
   tickingSound: SLOW_TICKING,
   tickingVolume: 50,
+  sync: false,
   modes: {
     [POMODORO]: {
       id: POMODORO,
@@ -58,7 +62,9 @@ const initialState = loadState() || {
       time: 15,
     },
   },
+  creatingUser: false,
   user: {
+    docID: "",
     uid: "",
     email: "",
     photoURL: "",
@@ -70,24 +76,55 @@ export const timerSlice = createSlice({
   name: "timer",
   initialState,
   reducers: {
+    setAll: (state, action) => {
+      console.log("PAYLOAD", action.payload);
+      state.autoBreaks = action.payload.autoBreaks;
+      state.mode = action.payload.mode;
+      state.round = action.payload.round;
+      state.autoBreaks = action.payload.autoBreaks;
+      state.autoPomodoros = action.payload.autoPomodoros;
+      state.longBreakInterval = action.payload.longBreakInterval;
+      state.alarmSound = action.payload.alarmSound;
+      state.alarmVolume = action.payload.alarmVolume;
+      state.alarmRepeat = action.payload.alarmRepeat;
+      state.tickingSound = action.payload.tickingSound;
+      state.tickingVolume = action.payload.tickingVolume;
+      state.sync = true;
+      state.modes = action.payload.modes;
+      state.creatingUser = false;
+      state.user = action.payload.user;
+    },
     setMode: (state, action) => {
       state.mode = action.payload;
+    },
+    setSync: (state, action) => {
+      state.sync = true;
+    },
+    setcreatingUser: (state, action) => {
+      state.creatingUser = true;
+    },
+    unsetcreatingUser: (state, action) => {
+      state.creatingUser = false;
     },
     incrementRound: (state) => {
       state.round += 1;
     },
-    updateModeTime: (state, action) => { 
+    updateModeTime: (state, action) => {
       const { mode, time } = action.payload;
       state.modes[mode].time = time;
     },
     setUser: (state, action) => {
-      const { uid, email, photoURL, displayName } = action.payload;
+      const { uid, email, photoURL, displayName, docID } = action.payload;
       state.user = {
         uid: uid,
         email: email,
         photoURL: photoURL,
         displayName: displayName,
+        docID: docID,
       };
+    },
+    setdocID: (state, action) => {
+      state.user.docID = action.payload;
     },
     toggleAutoBreaks: (state) => {
       state.autoBreaks = !state.autoBreaks;
@@ -128,7 +165,12 @@ export const {
   setAlarmRepeat,
   setTickingSound,
   setTickingVolume,
-  setUser
+  setUser,
+  setcreatingUser,
+  unsetcreatingUser,
+  setdocID,
+  setAll,
+  setSync,
 } = timerSlice.actions;
 
 export default timerSlice.reducer;
