@@ -20,24 +20,21 @@ const Card = ({ icon, label, value = "--" }) => (
 );
 
 const CardList = ({ timer }) => {
-  
-
-
   return (
     <div>
-    {timer.user.uid === "" && <NoData />}
+      {timer.user?.uid && <NoData />}
       <div className={classes.cards}>
         <Card
           icon="schedule"
           label="hours focused"
-          value={convertMinutesToHours(timer.minutesFocused)}
+          value={convertMinutesToHours(timer?.minutesFocused || 0)}
         />
         <Card
           icon="date_range"
           label="days accessed"
-          value={timer.daysAccessed}
+          value={timer?.daysAccessed}
         />
-        <Card icon="whatshot" label="day streak" value={timer.dayStreak} />
+        <Card icon="whatshot" label="day streak" value={timer?.dayStreak} />
       </div>
     </div>
   );

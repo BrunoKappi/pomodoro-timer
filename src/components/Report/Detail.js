@@ -22,8 +22,8 @@ function Table(days) {
         .map((day) => {
           return (
             <tr className={clsx(classes.row, classes.DataRow)}>
-              <th className={classes.header}>{days.days[day].date}</th>
-              <th className={classes.cell}>{days.days[day].minutes} min</th>
+              <th className={classes.header}>{days?.days[day]?.date}</th>
+              <th className={classes.cell}>{days?.days[day]?.minutes} min</th>
             </tr>
           );
         })}
