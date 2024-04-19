@@ -149,7 +149,7 @@ export const timerSlice = createSlice({
         };
 
         state.dayStreak = calculateDayStreak(state.days, date);
-        state.daysAccessed = Object.keys(state.days).length;
+        state.daysAccessed = Object?.keys(state?.days)?.length;
       }
     },
 
