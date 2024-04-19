@@ -22,7 +22,7 @@ const Card = ({ icon, label, value = "--" }) => (
 const CardList = ({ timer }) => {
   return (
     <div>
-      {timer.user?.uid && <NoData />}
+      {!props.timerSlice.user.uid && <NoData />}
       <div className={classes.cards}>
         <Card
           icon="schedule"
