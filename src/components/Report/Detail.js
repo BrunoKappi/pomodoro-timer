@@ -17,7 +17,7 @@ function Table(days) {
         <th className={classes.header}>Date</th>
         <th className={classes.header}>Minutes</th>
       </tr>
-      {Object.keys(days.days)
+      {Object?.keys(days?.days)
         .sort((a, b) => moment(b, "DD/MM/YYYY").diff(moment(a, "DD/MM/YYYY")))
         .map((day) => {
           return (
