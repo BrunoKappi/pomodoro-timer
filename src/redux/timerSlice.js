@@ -12,6 +12,7 @@ import moment from "moment";
 
 // Função para carregar o estado inicial da store do localStorage
 export const loadState = () => {
+  return initialState
   try {
     const serializedState = localStorage.getItem("timerState");
     if (serializedState === null) {
@@ -136,6 +137,7 @@ export const timerSlice = createSlice({
     incrementMinutesFocused: (state, action) => {
       state.minutesFocused += 1;
       const date = moment().format("DD/MM/YYYY");
+
 
       if (state.days[date]) {
         state.days[date].minutes += 1;
