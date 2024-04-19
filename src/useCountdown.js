@@ -43,7 +43,7 @@ export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
 
   useEffect(() => {
     if (ticking) {
-      timerId.current = setInterval(tick, 100);
+      timerId.current = setInterval(tick, 1000);
     } else {
       clear();
     }
