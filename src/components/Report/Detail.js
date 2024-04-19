@@ -17,16 +17,17 @@ function Table(days) {
         <th className={classes.header}>Date</th>
         <th className={classes.header}>Minutes</th>
       </tr>
-      {Object?.keys(days?.days)
-        .sort((a, b) => moment(b, "DD/MM/YYYY").diff(moment(a, "DD/MM/YYYY")))
-        .map((day) => {
-          return (
-            <tr className={clsx(classes.row, classes.DataRow)}>
-              <th className={classes.header}>{days?.days[day]?.date}</th>
-              <th className={classes.cell}>{days?.days[day]?.minutes} min</th>
-            </tr>
-          );
-        })}
+      {days?.days &&
+        Object?.keys(days?.days)
+          .sort((a, b) => moment(b, "DD/MM/YYYY").diff(moment(a, "DD/MM/YYYY")))
+          .map((day) => {
+            return (
+              <tr className={clsx(classes.row, classes.DataRow)}>
+                <th className={classes.header}>{days?.days[day]?.date}</th>
+                <th className={classes.cell}>{days?.days[day]?.minutes} min</th>
+              </tr>
+            );
+          })}
     </table>
   );
 }

@@ -25,7 +25,7 @@ export const loadState = () => {
 
 // Função para salvar o estado da store no localStorage
 export const saveTimerState = (state) => {
- // console.log("SALVANDO LOCALSTORAGE");
+  // console.log("SALVANDO LOCALSTORAGE");
   try {
     const serializedState = JSON.stringify(state);
     //localStorage.setItem("timerState", serializedState);
@@ -106,8 +106,7 @@ export const timerSlice = createSlice({
   initialState,
   reducers: {
     setAll: (state, action) => {
-      
-      if(!action.payload) return
+      if (!action.payload) return;
       state.autoBreaks = action.payload.autoBreaks;
       state.mode = action.payload.mode;
       state.round = action.payload.round;
@@ -149,7 +148,9 @@ export const timerSlice = createSlice({
         };
 
         state.dayStreak = calculateDayStreak(state.days, date);
-        state.daysAccessed = Object?.keys(state?.days)?.length;
+        state.daysAccessed = state?.days
+          ? Object?.keys(state?.days)?.length
+          : 0;
       }
     },
 
