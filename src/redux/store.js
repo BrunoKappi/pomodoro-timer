@@ -10,7 +10,7 @@ const store = configureStore({
 
 // Função para registrar mudanças na store no console
 const logChanges = () => {
-  console.log("LOG STORE", store.getState().timer);
+ // console.log("LOG STORE", store.getState().timer); 
   //saveTimerState(store.getState().timer);
 
   if (!store.getState().timer.user.uid)
@@ -19,7 +19,7 @@ const logChanges = () => {
   if (store.getState().timer.user.docID && store.getState().timer.sync) {
     FIREBASE_Update(store.getState());
     // FIREBASE_GET(store.getState().timer.user.docID).then((DADOS) =>{
-    //   console.log("DADOS PEGOS", DADOS)
+    //  // console.log("DADOS PEGOS", DADOS)
     // })
   }
 };

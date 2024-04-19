@@ -12,8 +12,56 @@ import CreateAccontIcon from "../assets/createAccount.png";
 import { logout, signInWithGoogle } from "../firebase/auth";
 import { connect } from "react-redux";
 import getEmailPrefix from "../utils/getEmailPrefix";
+import moment from "moment";
 
 function Button({ icon, children, onClick }) {
+  // const Today = "20/04/2024";
+
+  // const days = {
+  //   ["17/04/2024"]: {
+  //     date: "15/04/2024",
+  //     minutes: 3,
+  //   },
+  //   ["18/04/2024"]: {
+  //     date: "18/04/2024",
+  //     minutes: 3,
+  //   },
+  //   ["19/04/2024"]: {
+  //     date: "19/04/2024",
+  //     minutes: 3,
+  //   },
+  //   ["20/04/2024"]: {
+  //     date: "20/04/2024",
+  //     minutes: 3,
+  //   },
+  // };
+
+  // const calculateDayStreak = (days, currentDate) => {
+  //   let streak = 0;
+
+  //   // Converte as chaves do objeto days em um array e as ordena de forma decrescente
+  //   const sortedDates = Object.keys(days).sort((a, b) =>
+  //     moment(b, "DD/MM/YYYY").diff(moment(a, "DD/MM/YYYY"))
+  //   );
+
+  //   // Itera sobre as datas ordenadas
+  //   sortedDates.forEach((date) => {
+  //     // Se a data atual for consecutiva à data na iteração atual, incrementa a streak
+  //     if (
+  //       moment(currentDate, "DD/MM/YYYY").diff(
+  //         moment(date, "DD/MM/YYYY"),
+  //         "days"
+  //       ) === streak
+  //     ) {
+  //       streak++;
+  //     }
+  //   });
+
+  //   return streak;
+  // };
+
+  //// console.log("STREAK", calculateDayStreak(days, "22/04/2024"));
+
   return (
     <button className={classes.button} onClick={onClick}>
       <Icon name={icon} />

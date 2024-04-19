@@ -4,7 +4,7 @@ import clsx from "clsx";
 import Icon from "./Icon";
 import Progress from "./Progress";
 import classes from "./Timer.module.css";
-import { useDispatch, useSelector } from "react-redux";
+import { connect, useDispatch, useSelector } from "react-redux";
 import { incrementRound, setMode } from "../redux/timerSlice";
 import {
   CONFIRM,
@@ -19,6 +19,7 @@ import {
 import { updateFavicon, updateTitle, formatTime } from "../helpers";
 import useCountdown from "../useCountdown";
 import { player } from "../util";
+import moment from "moment";
 
 const buttonSound = player({
   asset: "sounds/button-press.wav",
@@ -62,12 +63,13 @@ const NextButton = ({ onClick, className }) => (
   </button>
 );
 
-export default function Timer() {
+const Timer = () => {
   const dispatch = useDispatch();
   const {
     mode,
     round,
     modes,
+
     tickingSound,
     tickingVolume,
     alarmSound,
@@ -76,28 +78,31 @@ export default function Timer() {
     autoBreaks,
   } = useSelector((state) => state.timer);
 
-  const { ticking, start, stop, reset, timeLeft, progress } = useCountdown({
-    minutes: modes[mode].time,
-    onStart: () => {
-      updateFavicon(mode);
-      if (mode === POMODORO) {
-        tickingAudio.play();
-      }
-    },
-    onStop: () => {
-      updateFavicon();
-      if (mode === POMODORO) {
-        tickingAudio.stop();
-      }
-    },
-    onComplete: () => {
-      next();
-      if (mode === POMODORO) {
-        tickingAudio.stop();
-      }
-      alarmAudio.play();
-    },
-  });
+
+
+  const { ticking, start, stop, reset, timeLeft, progress, seconds } =
+    useCountdown({
+      minutes: modes[mode].time,
+      onStart: () => {
+        updateFavicon(mode);
+        if (mode === POMODORO) {
+          tickingAudio.play();
+        }
+      },
+      onStop: () => {
+        updateFavicon();
+        if (mode === POMODORO) {
+          tickingAudio.stop();
+        }
+      },
+      onComplete: () => {
+        next();
+        if (mode === POMODORO) {
+          tickingAudio.stop();
+        }
+        alarmAudio.play();
+      },
+    });
 
   useEffect(() => {
     updateTitle(timeLeft, mode);
@@ -170,7 +175,7 @@ export default function Timer() {
   );
 
   const confirmNext = useCallback(() => {
-    console.log("confirmNext");
+   // console.log("confirmNext");
     confirmAction(next);
   }, [confirmAction, next]);
 
@@ -247,10 +252,19 @@ export default function Timer() {
           </div>
         </div>
         <div className={classes.counter}>#{round}</div>
+        <div className={classes.counter}>Seconds{seconds}</div>
         <footer className={classes.footer}>
           {mode === POMODORO ? TIME_TO_FOCUS : TIME_FOR_A_BREAK}
         </footer>
       </div>
     </div>
   );
-}
+};
+
+const ConnectedTimer = connect((state) => {
+  return {
+    timerSlice: state.timer,
+  };
+})(Timer);
+
+export default ConnectedTimer;

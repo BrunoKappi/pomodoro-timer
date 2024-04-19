@@ -30,7 +30,7 @@ export default function Forgot() {
           setMessage(" An email was sent to your email account");
         })
         .catch((error) => {
-          console.log(error);
+         // console.log(error);
           setErro("Invalid Email");
           setTimeout(() => {
             setErro("");

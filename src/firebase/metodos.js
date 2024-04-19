@@ -29,12 +29,12 @@ export const FIREBASE_GetDocs = async () => {
   var CollectionRef = collection(db, "Pomodoros");
   const data = await getDocs(CollectionRef);
   const dados = data.docs.map((doc) => ({ ...doc.data(), docID: doc.id }));
-  console.log("DADOS", dados);
+ // console.log("DADOS", dados);
 };
 
 //UPDATE
 export const FIREBASE_Update = async (Store) => {
-  console.log("UPDATING", Store); 
+ // console.log("UPDATING", Store); 
   if (Store?.timer?.user?.docID) {
     updateDoc(doc(db, "Pomodoros", Store?.timer?.user?.docID), Store?.timer);
   }
@@ -53,7 +53,7 @@ export const FIREBASE_GET = async (docID) => {
 };
 
 export const FIREBASE_CreateUserPomodoro = async (Payload) => {
-  console.log("DEBUG CreateUserPomodoro");
+ // console.log("DEBUG CreateUserPomodoro");
   var CollectionRef = collection(db, "Pomodoros");
   return addDoc(CollectionRef, Payload);
 };

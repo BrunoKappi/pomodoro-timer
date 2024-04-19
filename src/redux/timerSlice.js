@@ -5,8 +5,10 @@ import {
   SHORT_BREAK,
   SLOW_TICKING,
   DIGITAL_SOUND,
+  NO_SOUND,
 } from "../constants";
-import { CreateUserPomodoro } from "../firebase/metodos";
+
+import moment from "moment";
 
 // Função para carregar o estado inicial da store do localStorage
 export const loadState = () => {
@@ -21,19 +23,18 @@ export const loadState = () => {
   }
 };
 
-
-
 // Função para salvar o estado da store no localStorage
 export const saveTimerState = (state) => {
+ // console.log("SALVANDO LOCALSTORAGE");
   try {
     const serializedState = JSON.stringify(state);
-    localStorage.setItem("timerState", serializedState);
+    //localStorage.setItem("timerState", serializedState);
   } catch {
     // Ignore write errors
   }
 };
 
-const initialState = loadState() || {
+const initialState = {
   mode: POMODORO,
   round: 1,
   autoBreaks: false,
@@ -42,9 +43,13 @@ const initialState = loadState() || {
   alarmSound: DIGITAL_SOUND,
   alarmVolume: 50,
   alarmRepeat: 1,
-  tickingSound: SLOW_TICKING,
+  tickingSound: NO_SOUND,
   tickingVolume: 50,
   sync: false,
+  minutesFocused: 0,
+  daysAccessed: 0,
+  dayStreak: 0,
+  days: {},
   modes: {
     [POMODORO]: {
       id: POMODORO,
@@ -72,16 +77,40 @@ const initialState = loadState() || {
   },
 };
 
+export const calculateDayStreak = (days, currentDate) => {
+  let streak = 0;
+
+  // Converte as chaves do objeto days em um array e as ordena de forma decrescente
+  const sortedDates = Object.keys(days).sort((a, b) =>
+    moment(b, "DD/MM/YYYY").diff(moment(a, "DD/MM/YYYY"))
+  );
+
+  // Itera sobre as datas ordenadas
+  sortedDates.forEach((date) => {
+    // Se a data atual for consecutiva à data na iteração atual, incrementa a streak
+    if (
+      moment(currentDate, "DD/MM/YYYY").diff(
+        moment(date, "DD/MM/YYYY"),
+        "days"
+      ) === streak
+    ) {
+      streak++;
+    }
+  });
+
+  return streak === 0 ? 1 : streak;
+};
+
 export const timerSlice = createSlice({
   name: "timer",
   initialState,
   reducers: {
     setAll: (state, action) => {
-      console.log("PAYLOAD", action.payload);
+      
+      if(!action.payload) return
       state.autoBreaks = action.payload.autoBreaks;
       state.mode = action.payload.mode;
       state.round = action.payload.round;
-      state.autoBreaks = action.payload.autoBreaks;
       state.autoPomodoros = action.payload.autoPomodoros;
       state.longBreakInterval = action.payload.longBreakInterval;
       state.alarmSound = action.payload.alarmSound;
@@ -93,9 +122,42 @@ export const timerSlice = createSlice({
       state.modes = action.payload.modes;
       state.creatingUser = false;
       state.user = action.payload.user;
+      state.dayStreak = action.payload.dayStreak;
+      state.minutesFocused = action.payload.minutesFocused;
+      state.days = action.payload.days;
+      state.daysAccessed = action.payload.daysAccessed;
     },
     setMode: (state, action) => {
       state.mode = action.payload;
+    },
+    setminutesFocused: (state, action) => {
+      state.minutesFocused = action.payload;
+    },
+
+    incrementMinutesFocused: (state, action) => {
+      state.minutesFocused += 1;
+      const date = moment().format("DD/MM/YYYY");
+
+      if (state.days[date]) {
+        state.days[date].minutes += 1;
+        state.daysAccessed = Object.keys(state.days).length;
+        //g("DAYS SIM", state.days[date]);
+      } else {
+        state.days[date] = {
+          date: date,
+          minutes: 1,
+        };
+
+        state.dayStreak = calculateDayStreak(state.days, date);
+        state.daysAccessed = Object.keys(state.days).length;
+      }
+    },
+
+    incrementDaysAccessed: (state, action) => {
+      state.daysAccessed += 1;
+    },
+    incrementDayStreak: (state, action) => {
+      state.dayStreak += 1;
     },
     setSync: (state, action) => {
       state.sync = true;
@@ -171,6 +233,9 @@ export const {
   setdocID,
   setAll,
   setSync,
+  incrementMinutesFocused,
+  incrementDaysAccessed,
+  incrementDayStreak,
 } = timerSlice.actions;
 
 export default timerSlice.reducer;

@@ -38,7 +38,7 @@ export default function EmailRegister() {
           }, 3000);
         })
         .catch((error) => {
-          console.log(error);
+         // console.log(error);
           if (error?.code?.includes("password")) {
             setError("A senha deve ter pelo menos 6 caracteres");
             setTimeout(() => {

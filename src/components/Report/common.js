@@ -11,7 +11,7 @@ export const Title = ({ children }) => (
 export const NoData = () => (
   <div className={classes.noData}>
     <p className={classes.note}>
-     ** The reports are still under development.
+      ** The data will only be saved when logged in with an account
     </p>
   </div>
 );
@@ -19,8 +19,7 @@ export const NoData = () => (
 const TabItem = ({ label, active, index, onPress }) => (
   <button
     onClick={() => onPress(index)}
-    className={clsx(classes.tabItem, active && classes.active)}
-  >
+    className={clsx(classes.tabItem, active && classes.active)}>
     {label}
   </button>
 );

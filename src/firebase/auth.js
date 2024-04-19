@@ -14,6 +14,7 @@ import {
 } from "firebase/auth";
 
 import {
+  loadState,
   setAll,
   setcreatingUser,
   setdocID,
@@ -43,17 +44,17 @@ onAuthStateChanged(auth, (currentUser) => {
   if (store.getState().timer.user.uid) {
     FIREBASE_GetDocIDByUid(user.uid).then((docID) => {
       if (docID === "SemDocID") {
-        console.log("Usuário precisa ser Registrado", store.getState().timer);
+       // console.log("Usuário precisa ser Registrado", store.getState().timer);
         if (
           !store.getState().timer.user.docID &&
           store.getState().timer.user.docID !== "SemDocID"
         ) {
           FIREBASE_CreateUserPomodoro(store.getState().timer)
             .then((data) => {
-              console.log("Usuário Registrado", data.id);
+             // console.log("Usuário Registrado", data.id);
               store.dispatch(setdocID(data.id));
               FIREBASE_GET(data.id).then((DADOS) => {
-                // console.log("DADOS NOVOS", {
+                //// console.log("DADOS NOVOS", {
                 //   ...DADOS,
                 //   user: { ...user, docID: data.id },
                 // });
@@ -63,13 +64,13 @@ onAuthStateChanged(auth, (currentUser) => {
               });
             })
             .catch((Erro) => {
-              console.log("Erro ao registrar", Erro);
+             // console.log("Erro ao registrar", Erro);
             });
         }
       } else {
-        console.log("Usuário já Registrado", docID);
+       // console.log("Usuário já Registrado", docID);
         FIREBASE_GET(docID).then((DADOS) => {
-          // console.log("DADOS NOVOS", {
+          //// console.log("DADOS NOVOS", {
           //   ...DADOS,
           //   user: { ...user, docID: docID },
           // });
@@ -79,6 +80,9 @@ onAuthStateChanged(auth, (currentUser) => {
         });
       }
     });
+  } else {
+   // console.log("LOADING SEM USER")
+    store.dispatch(setAll(loadState()))
   }
 });
 
@@ -87,12 +91,12 @@ export const mudarSenha = async (novaSenha) => {
 };
 
 export const resetarSenha = async (email) => {
-  console.log("RESET DE SENHA")
+ // console.log("RESET DE SENHA");
   return sendPasswordResetEmail(auth, email);
 };
 
 export const registerUserWithEmailAndPassword = async (email, senha) => {
-  console.log("DEBUG registerUserWithEmailAndPassword");
+ // console.log("DEBUG registerUserWithEmailAndPassword");
   return createUserWithEmailAndPassword(auth, email, senha);
 };
 

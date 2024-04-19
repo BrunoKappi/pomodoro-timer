@@ -12,7 +12,7 @@ const App = (props) => {
 
   if (props?.timerSlice?.user?.docID) {
     // FIREBASE_GET(props?.timerSlice?.user?.docID).then((DADOS) => {
-    //   console.log("DADOS PEGOS", DADOS);
+    //  // console.log("DADOS PEGOS", DADOS);
     //   store.dispatch(setAll(DADOS));
     // });
   }

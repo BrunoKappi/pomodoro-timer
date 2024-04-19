@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import store from "./redux/store";
+import { incrementMinutesFocused } from "./redux/timerSlice";
 
 export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
   const timerId = useRef(null);
@@ -7,6 +9,7 @@ export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
   const [progress, setProgress] = useState(0);
   const [timeLeft, setTime] = useState(time);
   const [ticking, setTicking] = useState(false);
+  const [seconds, setseconds] = useState(0);
 
   const clear = () => {
     clearInterval(timerId.current);
@@ -24,11 +27,23 @@ export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
       clear();
       onComplete?.();
     }
+
+    setseconds((current) => {
+      return current + 1;
+    });
   }, [onComplete, timeLeft]);
 
   useEffect(() => {
+
+    if (seconds >= 60) {
+      setseconds(0);
+      store.dispatch(incrementMinutesFocused());
+    }
+  }, [seconds]);
+
+  useEffect(() => {
     if (ticking) {
-      timerId.current = setInterval(tick, 1000);
+      timerId.current = setInterval(tick, 100);
     } else {
       clear();
     }
@@ -54,7 +69,7 @@ export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
     setTicking(false);
     setProgress(0);
     onStop?.();
-    console.log("RESET");
+   
   }, [onStop]);
 
   useEffect(() => {
@@ -65,6 +80,7 @@ export default function useCountdown({ minutes, onStart, onStop, onComplete }) {
     start,
     stop,
     reset,
+    seconds,
     ticking,
     timeLeft,
     progress: (progress / time) * 100,
