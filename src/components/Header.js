@@ -7,6 +7,8 @@ import Menu, { MenuItem } from "./Menu";
 import GoogleLogo from "../assets/google-black.png";
 import EmailLogo from "../assets/envelope-black.png";
 import LogoutIcon from "../assets/logout.png";
+import Question from "../assets/Question.png";
+
 import LoginIcon from "../assets/login.png";
 import CreateAccontIcon from "../assets/createAccount.png";
 import { logout, signInWithGoogle } from "../firebase/auth";
@@ -127,6 +129,9 @@ const Header = (props) => {
                   <Link to="/register">
                     <MenuItem src={CreateAccontIcon}>Create Account</MenuItem>
                   </Link>
+                  <a target="_blank" href="https://bkappi.com/dicas/tecnica-pomodoro-uma-opcao-simples-para-focar-e-aumentar-a-produtividade/">
+                    <MenuItem src={Question}>Learn Pomodoro</MenuItem>
+                  </a>
                 </>
               )}
 
