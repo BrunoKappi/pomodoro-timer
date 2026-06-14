@@ -27,7 +27,7 @@ export default defineConfig(({ mode }) => {
     },
     define: processEnv,
     build: {
-      outDir: "build",
+      outDir: "dist",
     },
     server: {
       port: 3000,
