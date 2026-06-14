@@ -45,13 +45,13 @@ export default function Forgot() {
         </h2>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/50 text-xs font-semibold text-red-600 dark:text-red-450 text-center animate-in fade-in slide-in-from-top-1 duration-150">
+          <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/50 text-xs font-semibold text-red-600 dark:text-red-400 text-center animate-in fade-in slide-in-from-top-1 duration-150">
             {error}
           </div>
         )}
 
         {message && (
-          <div className="mb-4 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 text-xs font-semibold text-emerald-650 dark:text-emerald-400 text-center leading-relaxed animate-in fade-in slide-in-from-top-1 duration-150">
+          <div className="mb-4 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 text-xs font-semibold text-emerald-600 dark:text-emerald-400 text-center leading-relaxed animate-in fade-in slide-in-from-top-1 duration-150">
             {message}
           </div>
         )}

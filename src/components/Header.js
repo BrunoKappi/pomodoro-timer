@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { connect } from "react-redux";
+import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
 import Logo from "./Logo";
 import Menu, { MenuItem } from "./Menu";
@@ -37,18 +37,19 @@ function HeaderButton({ icon: IconComponent, children, onClick }) {
   );
 }
 
-const Header = (props) => {
+const Header = ({ toggleTheme, currentTheme }) => {
   const { t, i18n } = useTranslation();
   const [showLanguageSelect, setShowLanguageSelect] = useState(false);
+  const timerSlice = useSelector((state) => state.timer);
 
   const GetName = () => {
-    if (props?.timerSlice?.user?.displayName)
-      return props?.timerSlice?.user?.displayName;
+    if (timerSlice?.user?.displayName)
+      return timerSlice?.user?.displayName;
     else if (
-      !props?.timerSlice?.user?.displayName &&
-      props?.timerSlice?.user?.uid
+      !timerSlice?.user?.displayName &&
+      timerSlice?.user?.uid
     )
-      return getEmailPrefix(props?.timerSlice?.user?.email);
+      return getEmailPrefix(timerSlice?.user?.email);
     else return t("app.login");
   };
 
@@ -72,8 +73,8 @@ const Header = (props) => {
         <ul className="flex items-center gap-3">
           <li>
             <HeaderButton 
-              icon={props.currentTheme === "dark" ? Sun : Moon} 
-              onClick={props.toggleTheme}
+              icon={currentTheme === "dark" ? Sun : Moon} 
+              onClick={toggleTheme}
             />
           </li>
           <li>
@@ -90,7 +91,7 @@ const Header = (props) => {
             <Menu menuButton={renderMenuButton}>
               {!showLanguageSelect ? (
                 <>
-                  {!props.timerSlice.user.uid && (
+                  {!timerSlice.user.uid && (
                     <>
                       <Link to="/login" className="dismiss-on-click">
                         <MenuItem icon={LogIn}>{t("app.login")}</MenuItem>
@@ -135,7 +136,7 @@ const Header = (props) => {
                     <MenuItem icon={HelpCircle}>{t("app.learnPomodoro")}</MenuItem>
                   </a>
 
-                  {props.timerSlice.user.uid && (
+                  {timerSlice.user.uid && (
                     <div className="dismiss-on-click">
                       <MenuItem icon={LogOut} onClick={logout}>
                         {t("app.logout")}
@@ -188,10 +189,4 @@ const Header = (props) => {
   );
 };
 
-const ConnectedHeader = connect((state) => {
-  return {
-    timerSlice: state.timer,
-  };
-})(Header);
-
-export default ConnectedHeader;
+export default Header;

@@ -39,10 +39,10 @@ export default function AboutCreator() {
             </p>
           </div>
 
-          <p className="text-sm text-slate-655 dark:text-slate-300 px-2 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-300 px-2 leading-relaxed">
             {t("about.bio")}
           </p>
-          <p className="text-sm text-slate-655 dark:text-slate-350 px-2 leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-400 px-2 leading-relaxed">
             {t("about.quote")}
           </p>
 

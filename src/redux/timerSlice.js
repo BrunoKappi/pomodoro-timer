@@ -8,7 +8,9 @@ import {
   NO_SOUND,
 } from "../constants";
 
-import moment from "moment";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
+dayjs.extend(customParseFormat);
 
 import { timerService } from "../services/timerService";
 
@@ -79,15 +81,15 @@ export const calculateDayStreak = (days, currentDate) => {
 
   // Converte as chaves do objeto days em um array e as ordena de forma decrescente
   const sortedDates = Object.keys(days).sort((a, b) =>
-    moment(b, "DD/MM/YYYY").diff(moment(a, "DD/MM/YYYY"))
+    dayjs(b, "DD/MM/YYYY").diff(dayjs(a, "DD/MM/YYYY"))
   );
 
   // Itera sobre as datas ordenadas
   sortedDates.forEach((date) => {
     // Se a data atual for consecutiva à data na iteração atual, incrementa a streak
     if (
-      moment(currentDate, "DD/MM/YYYY").diff(
-        moment(date, "DD/MM/YYYY"),
+      dayjs(currentDate, "DD/MM/YYYY").diff(
+        dayjs(date, "DD/MM/YYYY"),
         "days"
       ) === streak
     ) {
@@ -132,7 +134,7 @@ export const timerSlice = createSlice({
 
     incrementMinutesFocused: (state, action) => {
       state.minutesFocused += 1;
-      const date = moment().format("DD/MM/YYYY");
+      const date = dayjs().format("DD/MM/YYYY");
 
 
       if (state.days[date]) {

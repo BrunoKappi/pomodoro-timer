@@ -1,8 +1,11 @@
 import React from "react";
 import { useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import moment from "moment";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 import { NoData, Title } from "./common";
+
+dayjs.extend(customParseFormat);
 
 function Table({ days }) {
   const { t } = useTranslation();
@@ -29,13 +32,13 @@ function Table({ days }) {
         </thead>
         <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 bg-white dark:bg-transparent">
           {Object.keys(days)
-            .sort((a, b) => moment(b, "DD/MM/YYYY").diff(moment(a, "DD/MM/YYYY")))
+            .sort((a, b) => dayjs(b, "DD/MM/YYYY").diff(dayjs(a, "DD/MM/YYYY")))
             .map((day) => (
               <tr key={day} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/10 transition-colors">
                 <td className="px-4 py-3 font-medium text-slate-700 dark:text-slate-200">
                   {days[day]?.date}
                 </td>
-                <td className="px-4 py-3 text-slate-650 dark:text-slate-350 text-right font-semibold">
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-400 text-right font-semibold">
                   {days[day]?.minutes} min
                 </td>
               </tr>

@@ -17,7 +17,7 @@ const Card = ({ icon: IconComponent, label, value = "--" }) => (
     <div className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums leading-none">
       {value}
     </div>
-    <div className="text-[10px] font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider mt-2.5">
+    <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mt-2.5">
       {label}
     </div>
   </div>

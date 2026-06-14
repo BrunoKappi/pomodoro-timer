@@ -27,7 +27,7 @@ const TabItem = ({ label, active, index, onPress }) => (
       flex-1 px-4 py-2.5 text-sm font-semibold tracking-wide transition-all border-b-2 -mb-[1px]
       ${active 
         ? "border-slate-900 dark:border-slate-100 text-slate-900 dark:text-white" 
-        : "border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-350"
+        : "border-transparent text-slate-400 dark:text-slate-500 hover:text-slate-600 dark:hover:text-slate-300"
       }
     `}
   >

@@ -1,6 +1,14 @@
-export function player({ asset, volume = 0.5, loop = false }) {
+interface PlayerProps {
+  asset?: string;
+  volume?: number;
+  loop?: boolean;
+}
+
+export function player({ asset, volume = 0.5, loop = false }: PlayerProps = {}) {
   const audio = new Audio();
-  audio.src = asset;
+  if (asset) {
+    audio.src = asset;
+  }
   audio.volume = volume;
 
   if (loop) {
@@ -8,7 +16,7 @@ export function player({ asset, volume = 0.5, loop = false }) {
       "ended",
       () => {
         audio.currentTime = 0;
-        audio.play();
+        audio.play().catch(() => {});
       },
       false
     );
@@ -24,9 +32,11 @@ export function player({ asset, volume = 0.5, loop = false }) {
     audio.pause();
   };
 
-  const setVolume = (value) => (audio.volume = value / 100);
+  const setVolume = (value: number) => {
+    audio.volume = value / 100;
+  };
 
-  const setAudio = (src) => {
+  const setAudio = (src: string) => {
     audio.src = src;
   };
 

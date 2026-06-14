@@ -10,21 +10,24 @@ import {
 
 dayjs.extend(duration);
 
-export function formatTime(time) {
+export function formatTime(time: number): string {
+  // @ts-ignore
   return dayjs.duration(time, "seconds").format("mm:ss");
 }
 
-export function updateTitle(time, mode) {
+export function updateTitle(time: number, mode: string): void {
   const message = mode === POMODORO ? TIME_TO_FOCUS : TIME_FOR_A_BREAK;
   document.title = `${formatTime(time)} - ${message}`;
 }
 
-function getFaviconEl() {
-  return document.getElementById("favicon");
+function getFaviconEl(): HTMLLinkElement | null {
+  return document.getElementById("favicon") as HTMLLinkElement | null;
 }
 
-export function updateFavicon(mode) {
+export function updateFavicon(mode?: string): void {
   const favicon = getFaviconEl();
+  if (!favicon) return;
+
   switch (mode) {
     case POMODORO:
       favicon.href = "https://cdn.bkappi.com/ProjectsAssets/BkappiGeneral/bkappiIcon.ico";
