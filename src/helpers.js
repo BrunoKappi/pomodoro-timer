@@ -27,7 +27,7 @@ export function updateFavicon(mode) {
   const favicon = getFaviconEl();
   switch (mode) {
     case POMODORO:
-      favicon.href = "favicon.ico";
+      favicon.href = "https://cdn.bkappi.com/ProjectsAssets/BkappiGeneral/bkappiIcon.ico";
       break;
     case SHORT_BREAK:
       favicon.href = "favicon-green-16x16.png";
@@ -36,7 +36,7 @@ export function updateFavicon(mode) {
       favicon.href = "favicon-blue-16x16.png";
       break;
     default:
-      favicon.href = "favicon-gray-16x16.png";
+      favicon.href = "https://cdn.bkappi.com/ProjectsAssets/BkappiGeneral/bkappiIcon.ico";
       break;
   }
 }
