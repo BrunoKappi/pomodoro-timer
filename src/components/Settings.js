@@ -1,13 +1,13 @@
-import clsx from "clsx";
-import { useHistory } from "react-router";
+import React from "react";
+import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
+import { useTranslation } from "react-i18next";
 import Input from "./Input";
 import Modal from "./Modal";
 import Select from "./Select";
 import Slider from "./Slider";
 import Switch from "./Switch";
 import Button from "./Button";
-import classes from "./Settings.module.css";
-import { useDispatch, useSelector } from "react-redux";
 import {
   setAlarmRepeat,
   setAlarmSound,
@@ -30,56 +30,37 @@ import {
   SLOW_TICKING,
 } from "../constants";
 
-const alarmSounds = [
-  {
-    value: BELL_SOUND,
-    label: "Bell",
-  },
-  {
-    value: DIGITAL_SOUND,
-    label: "Digital",
-  },
-];
-
-const tickingSounds = [
-  {
-    value: NO_SOUND,
-    label: "None",
-  },
-  {
-    value: FAST_TICKING,
-    label: "Ticking Fast",
-  },
-  {
-    value: SLOW_TICKING,
-    label: "Ticking Slow",
-  },
-];
-
-const Item = ({ children, col }) => (
-  <div className={clsx(classes.item, col && classes.column)}>{children}</div>
-);
-
-const Label = ({ children }) => (
-  <label className={classes.label}>{children}</label>
-);
-
-const Row = ({ children, right, margin }) => (
-  <div
-    className={clsx(
-      classes.row,
-      right && classes.right,
-      margin && classes.marginTop
-    )}>
+const SettingsItem = ({ children, col }) => (
+  <div className={`py-3 border-t border-slate-100 dark:border-slate-800/80 flex ${col ? "flex-col gap-2.5 items-stretch" : "flex-row justify-between items-center"}`}>
     {children}
   </div>
 );
 
+const SettingsLabel = ({ children }) => (
+  <label className="text-sm font-semibold text-slate-700 dark:text-slate-300 select-none">
+    {children}
+  </label>
+);
+
 export default function Settings() {
-  const history = useHistory();
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+  const alarmSounds = [
+    { value: BELL_SOUND, label: t("settings.bell") },
+    { value: DIGITAL_SOUND, label: t("settings.digital") },
+  ];
+
+  const tickingSounds = [
+    { value: NO_SOUND, label: t("settings.none") },
+    { value: FAST_TICKING, label: t("settings.tickingFast") },
+    { value: SLOW_TICKING, label: t("settings.tickingSlow") },
+  ];
+
   const back = (e) => {
     e.stopPropagation();
-    history.goBack();
+    navigate("/");
   };
 
   const {
@@ -93,157 +74,163 @@ export default function Settings() {
     tickingSound,
     tickingVolume,
   } = useSelector((state) => state.timer);
-  const dispatch = useDispatch();
 
   return (
-    <Modal>
+    <Modal className="max-w-md">
       <div>
-        <div className={classes.content}>
-          <h2 className={classes.title}>Timer Settings</h2>
-          <div>
-            <Item col>
-              <Label>Time (minutes)</Label>
-              <div className={classes.inputsRow}>
-                {/* {Object.values(modes).map(({ id, label, time }) => (
-                  <Input
-                    key={id}
-                    className={classes.smallInput}
-                    onChange={(e) => {
-                      dispatch(
-                        updateModeTime({ mode: id, time: e.target.value })
-                      );
-                    }}
-                    min={1}
-                    label={label}
-                    type="number"
-                    value={time}
-                  />
-                ))} */}
-
+        <div className="px-5 py-4">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mb-3 select-none">
+            {t("settings.title")}
+          </h2>
+          
+          <div className="flex flex-col">
+            <SettingsItem col>
+              <SettingsLabel>{t("settings.timeMinutes")}</SettingsLabel>
+              <div className="flex gap-2 mt-1">
                 <Input
                   key={modes[POMODORO].id}
-                  className={classes.smallInput}
+                  className="flex-1"
                   onChange={(e) => {
                     dispatch(
                       updateModeTime({
                         mode: modes[POMODORO].id,
-                        time: e.target.value,
+                        time: parseInt(e.target.value) || 1,
                       })
                     );
                   }}
                   min={1}
-                  label={modes[POMODORO].label}
+                  label={t("settings.pomodoro")}
                   type="number"
                   value={modes[POMODORO].time}
+                  compact
                 />
 
                 <Input
                   key={modes[SHORT_BREAK].id}
-                  className={classes.smallInput}
+                  className="flex-1"
                   onChange={(e) => {
                     dispatch(
                       updateModeTime({
                         mode: modes[SHORT_BREAK].id,
-                        time: e.target.value,
+                        time: parseInt(e.target.value) || 1,
                       })
                     );
                   }}
                   min={1}
-                  label={modes[SHORT_BREAK].label}
+                  label={t("settings.short")}
                   type="number"
                   value={modes[SHORT_BREAK].time}
+                  compact
                 />
 
                 <Input
                   key={modes[LONG_BREAK].id}
-                  className={classes.smallInput}
+                  className="flex-1"
                   onChange={(e) => {
                     dispatch(
                       updateModeTime({
                         mode: modes[LONG_BREAK].id,
-                        time: e.target.value,
+                        time: parseInt(e.target.value) || 1,
                       })
                     );
                   }}
                   min={1}
-                  label={modes[LONG_BREAK].label}
+                  label={t("settings.long")}
                   type="number"
                   value={modes[LONG_BREAK].time}
+                  compact
                 />
               </div>
-            </Item>
-            <Item>
-              <Label>Auto start Breaks?</Label>
+            </SettingsItem>
+
+            <SettingsItem>
+              <SettingsLabel>{t("settings.autoStartBreaks")}</SettingsLabel>
               <Switch
                 on={autoBreaks}
                 onClick={() => dispatch(toggleAutoBreaks())}
               />
-            </Item>
-            <Item>
-              <Label>Auto start Pomodoros?</Label>
+            </SettingsItem>
+
+            <SettingsItem>
+              <SettingsLabel>{t("settings.autoStartPomodoros")}</SettingsLabel>
               <Switch
                 on={autoPomodoros}
                 onClick={() => dispatch(toggleAutoPomodoros())}
               />
-            </Item>
-            <Item>
-              <Label>Long Break interval</Label>
+            </SettingsItem>
+
+            <SettingsItem>
+              <SettingsLabel>{t("settings.longBreakInterval")}</SettingsLabel>
               <Input
-                className={classes.tinyInput}
+                className="w-24"
                 min={1}
                 type="number"
                 value={longBreakInterval}
-                onChange={(e) => dispatch(setLongBreakInterval(e.target.value))}
+                onChange={(e) => dispatch(setLongBreakInterval(parseInt(e.target.value) || 1))}
+                compact
               />
-            </Item>
-            <Item col>
-              <Row>
-                <Label>Alarm Sound</Label>
-                <Select
-                  value={alarmSound}
-                  items={alarmSounds}
-                  onChange={(val) => dispatch(setAlarmSound(val))}
-                />
-              </Row>
-              <Row right margin>
-                <Slider
-                  value={alarmVolume}
-                  onChange={(e) => dispatch(setAlarmVolume(e.target.value))}
-                />
-              </Row>
-              <Row right margin>
+            </SettingsItem>
+
+            <SettingsItem col>
+              <div className="flex justify-between items-center gap-4">
+                <SettingsLabel>{t("settings.alarmSound")}</SettingsLabel>
+                <div className="flex-shrink-0">
+                  <Select
+                    value={alarmSound}
+                    items={alarmSounds}
+                    onChange={(val) => dispatch(setAlarmSound(val))}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 mt-1">
+                <div className="flex-1">
+                  <Slider
+                    value={alarmVolume}
+                    onChange={(e) => dispatch(setAlarmVolume(parseInt(e.target.value) || 0))}
+                  />
+                </div>
                 <Input
                   min={1}
                   type="number"
-                  label="Repeat"
+                  label={t("settings.repeat")}
                   value={alarmRepeat}
-                  onChange={(e) => dispatch(setAlarmRepeat(e.target.value))}
-                  className={classes.tinyInput}
+                  onChange={(e) => dispatch(setAlarmRepeat(parseInt(e.target.value) || 1))}
+                  className="w-28 flex-shrink-0"
+                  compact
                 />
-              </Row>
-            </Item>
-            <Item col>
-              <Row>
-                <Label>Ticking Sound</Label>
-                <Select
-                  value={tickingSound}
-                  items={tickingSounds}
-                  onChange={(val) => dispatch(setTickingSound(val))}
-                />
-              </Row>
-              <Row right margin>
-                <Slider
-                  value={tickingVolume}
-                  onChange={(e) => dispatch(setTickingVolume(e.target.value))}
-                />
-              </Row>
-            </Item>
+              </div>
+            </SettingsItem>
+
+            <SettingsItem col>
+              <div className="flex justify-between items-center gap-4">
+                <SettingsLabel>{t("settings.tickingSound")}</SettingsLabel>
+                <div className="flex-shrink-0">
+                  <Select
+                    value={tickingSound}
+                    items={tickingSounds}
+                    onChange={(val) => dispatch(setTickingSound(val))}
+                  />
+                </div>
+              </div>
+              <div className="flex items-center justify-between gap-4 mt-1">
+                <div className="flex-1">
+                  <Slider
+                    value={tickingVolume}
+                    onChange={(e) => dispatch(setTickingVolume(parseInt(e.target.value) || 0))}
+                  />
+                </div>
+              </div>
+            </SettingsItem>
           </div>
         </div>
-        <footer className={classes.footer}>
-          <div>
-            <Button onClick={back}>OK</Button>
-          </div>
+
+        <footer className="px-5 py-3 bg-slate-50 dark:bg-slate-900/60 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+          <Button 
+            onClick={back}
+            className="bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-950 font-semibold px-5 py-1.5 rounded-lg text-sm shadow-sm"
+          >
+            OK
+          </Button>
         </footer>
       </div>
     </Modal>

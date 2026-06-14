@@ -171,3 +171,10 @@ export const FIREBASE_CreateUserPomodoro = async (Payload) => {
 //     return true;
 //   });
 // };
+
+export const FIREBASE_DeleteUserData = async (docID) => {
+  if (!docID) return;
+  const userDoc = doc(db, "Pomodoros", docID);
+  await deleteDoc(userDoc);
+};
+

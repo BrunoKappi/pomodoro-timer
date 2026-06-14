@@ -1,81 +1,95 @@
-# pomodoro Clone
+# Pomodoro Timer
 
-> Pomodoro Timer
+> A beautiful, modern, and highly customizable Pomodoro Timer that works seamlessly on desktop and mobile browsers.
 
-![screenshot](./app_screenshot.png)
+![screenshot](https://cdn.bkappi.com/GithubReadmeAssets/Pomodoro/PomodoroHomePage.png)
 
-pomodoro is a customizable pomodoro timer that works on desktop & mobile browser. The aim of this app is to help you focus on any task you are working on, such as study, writing, or coding. This app is inspired by Pomodoro Technique which is a time management method developed by Francesco Cirillo.
+This Pomodoro Web Application is designed to help you focus on any task you are working on, such as studying, writing, or coding. It is inspired by the **Pomodoro Technique**, a time management method developed by Francesco Cirillo.
 
-## Features
+---
 
-- Responsive design that works with desktop and mobile
-- Color transition to switch moods between work time and rest time
-- Audio notification at the end of a timer period
-- Customizable timer intervals to suit your preference
+## ✨ Features
 
-## Built With
+- 📱 **Responsive & Premium Design**: Clean, modern, and beautiful interface that looks great on all desktop and mobile devices.
+- 🌓 **Light and Dark Theme**: Easy toggle between a vibrant colorful theme (matching timer modes) and a premium, eye-friendly Dark Mode.
+- 🌐 **Multilingual Support (i18n)**: Automatically detects browser language with support for **English**, **Português (Brasil)**, and **Español** (fully adjustable via user preference menu).
+- 📊 **Detailed Progress Reports**: Tracks focus minutes, daily streaks, accessed days, and completed Pomodoros (sends data to Firestore for authenticated users).
+- 🔔 **Custom Audio Notifications**: Audio alerts at the end of timer periods with multiple sound selection (Bell, Digital) and adjustable volumes.
+- ⚙️ **Customizable Timer Intervals**: Configure custom times for Pomodoro, Short Breaks, Long Breaks, and manage auto-start behavior.
+- 🔒 **LGPD Compliance**: Secure authentication (via Google or Email/Password), allowing users to export or permanently delete all their personal data at any time.
 
-- React
-- Redux
+---
 
-## Live Demo
+## 🛠️ Built With
 
-[Live Demo Link](https://pomodoro.bkappi.com)
+- **Core**: React, React Router Dom
+- **State Management**: Redux Toolkit & React Redux
+- **Styling**: Tailwind CSS & Lucide Icons
+- **Backend & Auth**: Firebase (Auth & Firestore)
+- **Internationalization**: i18next & react-i18next
+- **Build Tool**: Vite
 
-## Getting Started
+---
 
-To get a local copy up and running follow these simple example steps.
+## 🚀 Live Demo
+
+[Check out the live demo here](https://pomodoro.bkappi.com)
+
+---
+
+## 💻 Getting Started
+
+To get a local copy up and running, follow these simple steps:
 
 ### Prerequisites
 
-- NodeJS - [v16.x](https://nodejs.org/en/)
-- [Yarn](https://yarnpkg.com/)
+- [NodeJS](https://nodejs.org/en/) (v18+ recommended)
+- npm or yarn
 
 ### Setup
 
 ```bash
 git clone https://github.com/BrunoKappi/Pomodoro.git
-cd ./pomodoro
+cd Pomodoro
 ```
 
-### Install
+### Install Dependencies
 
 ```bash
-yarn
+npm install
 ```
 
-### Usage
+### Usage (Development Mode)
 
 ```bash
-yarn start
+npm run dev
 ```
 
-### Build
+### Build (Production Bundle)
 
 ```bash
-yarn build
+npm run build
 ```
 
-### Run tests
+---
 
-```bash
-yarn test
-```
+## 👤 Author
 
-## Authors
+**Bruno Kappi**
 
-👤 **Bruno Kappi de Matos**
-
+- Portfolio: [myportfolio.bkappi.com](https://myportfolio.bkappi.com/)
+- LinkedIn: [@brunokappi](https://www.linkedin.com/in/brunokappi/)
+- Blog: [blog.bkappi.com](https://blog.bkappi.com/)
 - GitHub: [@brunokappi](https://github.com/brunokappi)
-- LinkedIn: [LinkedIn](https://www.linkedin.com/in/brunokappi/)
+
+---
 
 ## 🤝 Contributing
 
-Contributions, issues, and feature requests are welcome!
+Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/BrunoKappi/Pomodoro/issues).
 
-Feel free to check the [issues page](../../issues/).
+---
 
 ## Show your support
 
 Give a ⭐️ if you like this project!
-

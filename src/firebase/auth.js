@@ -22,15 +22,9 @@ import {
   setUser,
 } from "../redux/timerSlice";
 import store from "../redux/store";
-import {
-  FIREBASE_CreateUserPomodoro,
-  FIREBASE_GET,
-  FIREBASE_GetDocIDByUid,
-} from "./metodos";
+import { timerService } from "../services/timerService";
 
 onAuthStateChanged(auth, (currentUser) => {
-  //console.log("LOG AUTHCHANGED", currentUser ? currentUser : "VAZIO");
-
   const user = {
     email: currentUser?.email || "",
     uid: currentUser?.uid || "",
@@ -42,46 +36,32 @@ onAuthStateChanged(auth, (currentUser) => {
   store.dispatch(setUser(user));
 
   if (store.getState().timer.user.uid) {
-    FIREBASE_GetDocIDByUid(user.uid).then((docID) => {
+    timerService.getUserDocID(user.uid).then((docID) => {
       if (docID === "SemDocID") {
-       // console.log("Usuário precisa ser Registrado", store.getState().timer);
         if (
           !store.getState().timer.user.docID &&
           store.getState().timer.user.docID !== "SemDocID"
         ) {
-          FIREBASE_CreateUserPomodoro(store.getState().timer)
+          timerService.createRemoteUser(store.getState().timer)
             .then((data) => {
-             // console.log("Usuário Registrado", data.id);
               store.dispatch(setdocID(data.id));
-              FIREBASE_GET(data.id).then((DADOS) => {
-                //// console.log("DADOS NOVOS", {
-                //   ...DADOS,
-                //   user: { ...user, docID: data.id },
-                // });
-                //store.dispatch(setdocID(docID));
+              timerService.getRemoteState(data.id).then((DADOS) => {
                 const NewData = { ...DADOS, user: { ...user, docID: data.id } };
                 store.dispatch(setAll(NewData));
               });
             })
             .catch((Erro) => {
-             // console.log("Erro ao registrar", Erro);
+              console.error("Erro ao registrar no Firebase:", Erro);
             });
         }
       } else {
-       // console.log("Usuário já Registrado", docID);
-        FIREBASE_GET(docID).then((DADOS) => {
-          //// console.log("DADOS NOVOS", {
-          //   ...DADOS,
-          //   user: { ...user, docID: docID },
-          // });
-          //store.dispatch(setdocID(docID));
+        timerService.getRemoteState(docID).then((DADOS) => {
           const NewData = { ...DADOS, user: { ...user, docID: docID } };
           store.dispatch(setAll(NewData));
         });
       }
     });
   } else {
-   // console.log("LOADING SEM USER")
     store.dispatch(setAll(loadState()))
   }
 });

@@ -1,88 +1,113 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { LogIn } from "lucide-react";
 import Modal from "./Modal";
 import Input from "./Input";
-import classes from "./EmailLogin.module.css";
 import Button from "./Button";
 import { logiWithEmailAndPassword, signInWithGoogle } from "../firebase/auth";
-import { Link } from "react-router-dom";
-import { useHistory } from "react-router";
-import store from "../redux/store";
 
 export default function EmailLogin() {
-  const history = useHistory();
+  const navigate = useNavigate();
+  const user = useSelector((state) => state.timer.user);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [Erro, setErro] = useState("");
 
-  if (store.getState()?.timer?.user?.uid) {
-    history.push("../");
-  }
+  useEffect(() => {
+    if (user?.uid) {
+      navigate("/");
+    }
+  }, [user, navigate]);
 
   const handleLogin = () => {
     if (email && password) {
-      logiWithEmailAndPassword(email.toLocaleLowerCase(), password)
+      logiWithEmailAndPassword(email.toLowerCase().trim(), password)
         .then(() => {
-          history.push("../");
+          navigate("/");
         })
-        .catch((error) => {
-          setErro("Email or password incorrect");
+        .catch(() => {
+          setErro("Email ou senha incorretos");
           setTimeout(() => {
             setErro("");
-          }, 3000);
+          }, 4000);
         });
     }
   };
 
   const loginWithGoogle = async () => {
     signInWithGoogle()
-      .then((result) => {
-        history.push("../");
+      .then(() => {
+        navigate("/");
       })
       .catch((error) => {
-        //console.log(error);
+        // console.error(error);
       });
   };
 
   return (
-    <Modal className={classes.modal}>
-      <div className={classes.container}>
-        <h2 className={classes.title}>Please Input Your Email and Password</h2>
+    <Modal className="max-w-md">
+      <div className="p-6 md:p-8 flex flex-col">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 text-center select-none">
+          Acesse sua Conta
+        </h2>
+
         {Erro && (
-          <h3 className={classes.error}>
-            The password or the email you entered are incorrect
-          </h3>
+          <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/50 text-xs font-semibold text-red-600 dark:text-red-450 text-center animate-in fade-in slide-in-from-top-1 duration-150">
+            {Erro}
+          </div>
         )}
-        <div className={classes.input}>
+
+        <div className="flex flex-col gap-4">
           <Input
-            placeholder="example@email.com"
+            id="email"
+            label="E-mail"
+            placeholder="exemplo@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-        </div>
-        <div className={classes.input}>
+
           <Input
-            placeholder="password"
+            id="password"
+            label="Senha"
+            placeholder="Sua senha"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
         </div>
-        <Link to="/register">
-          <h5 className={classes.link}>Create Account</h5>
-        </Link>
 
-        <Link to="/forgot">
-          <h5 className={classes.link}>Forgot your Password?</h5>
-        </Link>
-
-        <div className={classes.button}>
-          <Button icon="login" onClick={handleLogin}>
-            Login
-          </Button>
+        <div className="flex items-center justify-between mt-3 mb-6">
+          <Link to="/register" className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:underline transition-all">
+            Criar conta
+          </Link>
+          <Link to="/forgot" className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:underline transition-all">
+            Esqueci a senha
+          </Link>
         </div>
 
-        <div onClick={loginWithGoogle} className={classes.GoogleButton}>
-          <span>Login with Google</span>
+        <div className="flex flex-col gap-3">
+          <Button 
+            onClick={handleLogin}
+            className="w-full h-11 bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-950 font-bold rounded-lg text-sm shadow-sm"
+          >
+            <LogIn className="w-4 h-4 mr-1.5" />
+            Entrar
+          </Button>
+
+          <button 
+            type="button"
+            onClick={loginWithGoogle} 
+            className="flex items-center justify-center gap-3 w-full h-11 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 active:scale-[0.99] transition-all text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8C13.6 12 13 13 12 13.6v2.2h3a8.8 8.8 0 0 0 2.6-6.6z" fill="#4285F4"/>
+              <path d="M9 18c2.4 0 4.5-.8 6-2.2l-3-2.2a5.4 5.4 0 0 1-8-2.9H1V13a9 9 0 0 0 8 5z" fill="#34A853"/>
+              <path d="M4 10.7a5.4 5.4 0 0 1 0-3.4V5H1a9 9 0 0 0 0 8l3-2.3z" fill="#FBBC05"/>
+              <path d="M9 3.6c1.3 0 2.5.4 3.4 1.3L15 2.3A9 9 0 0 0 1 5l3 2.4a5.4 5.4 0 0 1 5-3.8z" fill="#EA4335"/>
+            </svg>
+            Entrar com Google
+          </button>
         </div>
       </div>
     </Modal>

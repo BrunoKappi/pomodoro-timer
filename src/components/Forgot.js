@@ -1,76 +1,84 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { Mail } from "lucide-react";
 import Modal from "./Modal";
 import Input from "./Input";
-import classes from "./Forgot.module.css";
 import Button from "./Button";
-import {
-  logiWithEmailAndPassword,
-  resetarSenha,
-  signInWithGoogle,
-} from "../firebase/auth";
-import { Link } from "react-router-dom";
-import { useHistory } from "react-router";
-import store from "../redux/store";
+import { resetarSenha } from "../firebase/auth";
 
 export default function Forgot() {
-  const history = useHistory();
+  const navigate = useNavigate();
+  const user = useSelector((state) => state.timer.user);
+  
   const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [Erro, setErro] = useState("");
-  const [Message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
 
-  if (store.getState()?.timer?.user?.uid) {
-    history.push("../");
-  }
+  useEffect(() => {
+    if (user?.uid) {
+      navigate("/");
+    }
+  }, [user, navigate]);
 
-  const handleLogin = () => {
+  const handleReset = () => {
     if (email) {
-      resetarSenha(email.toLocaleLowerCase())
+      resetarSenha(email.toLowerCase().trim())
         .then(() => {
-          setMessage(" An email was sent to your email account");
+          setMessage("Um e-mail de redefinição de senha foi enviado para a sua caixa de entrada. Por favor, verifique e siga as instruções.");
         })
-        .catch((error) => {
-         // console.log(error);
-          setErro("Invalid Email");
-          setTimeout(() => {
-            setErro("");
-          }, 3000);
+        .catch(() => {
+          setError("E-mail inválido ou não encontrado.");
+          setTimeout(() => setError(""), 4000);
         });
+    } else {
+      setError("Por favor, preencha o campo de e-mail.");
+      setTimeout(() => setError(""), 3000);
     }
   };
 
   return (
-    <Modal className={classes.modal}>
-      <div className={classes.container}>
-        <h2 className={classes.title}>Reset Password</h2>
+    <Modal className="max-w-md">
+      <div className="p-6 md:p-8 flex flex-col">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 text-center select-none">
+          Redefinir Senha
+        </h2>
 
-        {Erro && <h3 className={classes.error}>{Erro}</h3>}
-        {Message && (
-          <h3 className={classes.message}>
-            A password reset email has been sent to your inbox.
-          </h3>
+        {error && (
+          <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/50 text-xs font-semibold text-red-600 dark:text-red-450 text-center animate-in fade-in slide-in-from-top-1 duration-150">
+            {error}
+          </div>
         )}
-        {Message && (
-          <h3 className={classes.message}>
-            Please check your email and follow the instructions to reset your
-            password.
-          </h3>
+
+        {message && (
+          <div className="mb-4 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 text-xs font-semibold text-emerald-650 dark:text-emerald-400 text-center leading-relaxed animate-in fade-in slide-in-from-top-1 duration-150">
+            {message}
+          </div>
         )}
-        <div className={classes.input}>
+
+        <div className="flex flex-col gap-4">
           <Input
-            placeholder="example@email.com"
+            id="email"
+            label="E-mail"
+            placeholder="exemplo@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
         </div>
 
-        <Link to="/login">
-          <h5 className={classes.link}> Back to Login</h5>
-        </Link>
+        <div className="flex items-center justify-start mt-3 mb-6">
+          <Link to="/login" className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:underline transition-all">
+            Voltar para o Login
+          </Link>
+        </div>
 
-        <div className={classes.button}>
-          <Button icon="email" onClick={handleLogin}>
-            Send Link
+        <div className="flex flex-col">
+          <Button 
+            onClick={handleReset}
+            className="w-full h-11 bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-950 font-bold rounded-lg text-sm shadow-sm"
+          >
+            <Mail className="w-4 h-4 mr-1.5" />
+            Enviar Link
           </Button>
         </div>
       </div>

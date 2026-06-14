@@ -10,26 +10,22 @@ import {
 
 import moment from "moment";
 
-// Função para carregar o estado inicial da store do localStorage
+import { timerService } from "../services/timerService";
+
+// Função para carregar o estado inicial da store do localStorage/timerService
 export const loadState = () => {
-  return initialState
   try {
-    const serializedState = localStorage.getItem("timerState");
-    if (serializedState === null) {
-      return undefined;
-    }
-    return JSON.parse(serializedState);
+    const state = timerService.loadLocalState();
+    return state || undefined;
   } catch (error) {
-    return initialState;
+    return undefined;
   }
 };
 
-// Função para salvar o estado da store no localStorage
+// Função para salvar o estado da store no localStorage/timerService
 export const saveTimerState = (state) => {
-  // console.log("SALVANDO LOCALSTORAGE");
   try {
-    const serializedState = JSON.stringify(state);
-    //localStorage.setItem("timerState", serializedState);
+    timerService.saveState(state);
   } catch {
     // Ignore write errors
   }

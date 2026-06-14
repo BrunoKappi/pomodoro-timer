@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
-import timerReducer, { loadState, saveTimerState, setAll } from "./timerSlice";
-import { FIREBASE_GET, FIREBASE_Update } from "../firebase/metodos";
+import timerReducer from "./timerSlice";
+import { timerService } from "../services/timerService";
 
 const store = configureStore({
   reducer: {
@@ -8,20 +8,10 @@ const store = configureStore({
   },
 });
 
-// Função para registrar mudanças na store no console
+// Registrar mudanças na store usando o timerService
 const logChanges = () => {
-  //console.log("LOG STORE", store.getState().timer);
-  //saveTimerState(store.getState().timer);
-
-  if (!store.getState().timer.user.uid)
-    saveTimerState({ ...store.getState().timer });
-
-  if (store.getState().timer.user.docID && store.getState().timer.sync) {
-    FIREBASE_Update(store.getState());
-    // FIREBASE_GET(store.getState().timer.user.docID).then((DADOS) =>{
-    //  // console.log("DADOS PEGOS", DADOS)
-    // })
-  }
+  const state = store.getState().timer;
+  timerService.saveState(state);
 };
 
 // Inscreva a função logChanges para ser chamada sempre que houver uma mudança na store

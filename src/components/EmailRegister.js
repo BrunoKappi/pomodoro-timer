@@ -1,137 +1,152 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { UserPlus } from "lucide-react";
 import Modal from "./Modal";
 import Input from "./Input";
-import classes from "./EmailRegister.module.css";
 import Button from "./Button";
-import {
-  registerUserWithEmailAndPassword,
-  signInWithGoogle,
-} from "../firebase/auth";
-import { Link } from "react-router-dom";
-import { useHistory } from "react-router";
-import store from "../redux/store";
-
+import { registerUserWithEmailAndPassword, signInWithGoogle } from "../firebase/auth";
 
 export default function EmailRegister() {
-  const history = useHistory();
+  const navigate = useNavigate();
+  const user = useSelector((state) => state.timer.user);
+  
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
-  const [Message, setMessage] = useState("");
+  const [message, setMessage] = useState("");
 
-  if (store.getState()?.timer?.user?.uid) {
-    history.push("../");
-  }
-
-
+  useEffect(() => {
+    if (user?.uid) {
+      navigate("/");
+    }
+  }, [user, navigate]);
 
   const handleRegister = () => {
-    if (email && password && confirmPassword && password === confirmPassword) {
-      registerUserWithEmailAndPassword(email.toLocaleLowerCase(), password)
-        .then(async () => {
-          // Registro bem-sucedido, você pode redirecionar o usuário ou fazer outra ação aqui
-          setMessage("User registered successfully");
+    if (email && password && confirmPassword) {
+      if (password !== confirmPassword) {
+        setError("As senhas não coincidem");
+        setTimeout(() => setError(""), 3000);
+        return;
+      }
 
+      registerUserWithEmailAndPassword(email.toLowerCase().trim(), password)
+        .then(() => {
+          setMessage("Conta criada com sucesso!");
           setTimeout(() => {
-            history.push("../");
-          }, 3000);
+            navigate("/");
+          }, 2500);
         })
-        .catch((error) => {
-         // console.log(error);
-          if (error?.code?.includes("password")) {
+        .catch((err) => {
+          if (err?.code?.includes("password")) {
             setError("A senha deve ter pelo menos 6 caracteres");
+          } else if (err?.code?.includes("already-in-use")) {
+            setError("Usuário já cadastrado, redirecionando para Login...");
             setTimeout(() => {
-              setError("");
+              navigate("/login");
             }, 3000);
-            return;
+          } else if (err?.code?.includes("invalid-email")) {
+            setError("E-mail inválido");
+          } else {
+            setError("Erro ao criar conta. Tente novamente mais tarde.");
           }
-          if (error?.code?.includes("already-in-use")) {
-            setError("User already registered, redirecting to Login...");
-
-            setTimeout(() => {
-              setError("");
-              history.push("../login");
-            }, 4000);
-
-            return;
-          }
-          if (error?.code?.includes("invalid-email")) {
-            setError("Invalid Email");
-
-            setTimeout(() => {
-              setError("");
-            }, 3000);
-
-            return;
-          }
-
-          setError("Something went wrong, try again later");
-          setTimeout(() => {
-            setError("");
-          }, 3000);
+          setTimeout(() => setError(""), 4000);
         });
     } else {
-      setError("The passwords do not match or some field is empty");
-      setTimeout(() => {
-        setError("");
-      }, 3000);
+      setError("Por favor, preencha todos os campos.");
+      setTimeout(() => setError(""), 3000);
     }
   };
 
   const loginWithGoogle = async () => {
     signInWithGoogle()
-      .then((result) => {
-        setMessage("User registered successfully");
+      .then(() => {
+        setMessage("Conta criada com sucesso!");
         setTimeout(() => {
-          setMessage("");
-          history.push("../");
-        }, 3000);
+          navigate("/");
+        }, 2500);
       })
       .catch((error) => {
-        //console.log(error);
+        // console.error(error);
       });
   };
 
   return (
-    <Modal className={classes.modal}>
-      <div className={classes.container}>
-        <h2 className={classes.title}>Create Your Account</h2>
-        {error && <h3 className={classes.error}>{error}</h3>}
-        {Message && <h3 className={classes.message}>{Message}</h3>}
-        <div className={classes.input}>
+    <Modal className="max-w-md">
+      <div className="p-6 md:p-8 flex flex-col">
+        <h2 className="text-lg font-bold text-slate-900 dark:text-white mb-6 text-center select-none">
+          Criar sua Conta
+        </h2>
+
+        {error && (
+          <div className="mb-4 p-3 rounded-lg bg-red-50 dark:bg-red-950/20 border border-red-100 dark:border-red-900/50 text-xs font-semibold text-red-600 dark:text-red-450 text-center animate-in fade-in slide-in-from-top-1 duration-150">
+            {error}
+          </div>
+        )}
+
+        {message && (
+          <div className="mb-4 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/50 text-xs font-semibold text-emerald-600 dark:text-emerald-450 text-center animate-in fade-in slide-in-from-top-1 duration-150">
+            {message}
+          </div>
+        )}
+
+        <div className="flex flex-col gap-4">
           <Input
-            placeholder="example@email.com"
+            id="email"
+            label="E-mail"
+            placeholder="exemplo@email.com"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
           />
-        </div>
-        <div className={classes.input}>
+
           <Input
-            placeholder="password"
+            id="password"
+            label="Senha"
+            placeholder="Mínimo 6 caracteres"
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-        </div>
-        <div className={classes.input}>
+
           <Input
-            placeholder="confirm password"
+            id="confirmPassword"
+            label="Confirmar Senha"
+            placeholder="Repita sua senha"
             type="password"
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
           />
         </div>
-        <Link to="/login">
-          <h5 className={classes.link}>Already have an account?</h5>
-        </Link>
-        <div className={classes.button}>
-          <Button icon="person" onClick={handleRegister}>
-            Create Account
-          </Button>
+
+        <div className="flex items-center justify-start mt-3 mb-6">
+          <Link to="/login" className="text-xs font-semibold text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 hover:underline transition-all">
+            Já tem uma conta? Entrar
+          </Link>
         </div>
-        <div onClick={loginWithGoogle} className={classes.GoogleButton}>
-          <span>Register with Google</span>
+
+        <div className="flex flex-col gap-3">
+          <Button 
+            onClick={handleRegister}
+            className="w-full h-11 bg-slate-900 hover:bg-slate-800 text-white dark:bg-slate-100 dark:hover:bg-slate-200 dark:text-slate-950 font-bold rounded-lg text-sm shadow-sm"
+          >
+            <UserPlus className="w-4 h-4 mr-1.5" />
+            Criar Conta
+          </Button>
+
+          <button 
+            type="button"
+            onClick={loginWithGoogle} 
+            className="flex items-center justify-center gap-3 w-full h-11 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-950 hover:bg-slate-50 dark:hover:bg-slate-900 active:scale-[0.99] transition-all text-sm font-semibold text-slate-700 dark:text-slate-200 shadow-sm"
+          >
+            <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.6 9.2c0-.6-.1-1.2-.2-1.8H9v3.4h4.8C13.6 12 13 13 12 13.6v2.2h3a8.8 8.8 0 0 0 2.6-6.6z" fill="#4285F4"/>
+              <path d="M9 18c2.4 0 4.5-.8 6-2.2l-3-2.2a5.4 5.4 0 0 1-8-2.9H1V13a9 9 0 0 0 8 5z" fill="#34A853"/>
+              <path d="M4 10.7a5.4 5.4 0 0 1 0-3.4V5H1a9 9 0 0 0 0 8l3-2.3z" fill="#FBBC05"/>
+              <path d="M9 3.6c1.3 0 2.5.4 3.4 1.3L15 2.3A9 9 0 0 0 1 5l3 2.4a5.4 5.4 0 0 1 5-3.8z" fill="#EA4335"/>
+            </svg>
+            Cadastrar com Google
+          </button>
         </div>
       </div>
     </Modal>
