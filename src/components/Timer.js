@@ -14,7 +14,7 @@ import useCountdown from "../useCountdown";
 import { player } from "../util";
 
 const buttonSound = player({
-  asset: "sounds/button-press.wav",
+  asset: "https://cdn.bkappi.com/ProjectsAssets/Pomodoro/sounds/button-press.wav",
   volume: 0.5,
 });
 

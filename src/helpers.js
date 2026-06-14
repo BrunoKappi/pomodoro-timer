@@ -30,10 +30,10 @@ export function updateFavicon(mode) {
       favicon.href = "https://cdn.bkappi.com/ProjectsAssets/BkappiGeneral/bkappiIcon.ico";
       break;
     case SHORT_BREAK:
-      favicon.href = "favicon-green-16x16.png";
+      favicon.href = "https://cdn.bkappi.com/ProjectsAssets/Pomodoro/favicon-green-16x16.png";
       break;
     case LONG_BREAK:
-      favicon.href = "favicon-blue-16x16.png";
+      favicon.href = "https://cdn.bkappi.com/ProjectsAssets/Pomodoro/favicon-blue-16x16.png";
       break;
     default:
       favicon.href = "https://cdn.bkappi.com/ProjectsAssets/BkappiGeneral/bkappiIcon.ico";
