@@ -132,7 +132,7 @@ const Header = ({ toggleTheme, currentTheme }) => {
                     <MenuItem icon={AlertTriangle}>{t("app.responsibility")}</MenuItem>
                   </Link>
 
-                  <a target="_blank" rel="noopener noreferrer" href="https://bkappi.com/dicas/tecnica-pomodoro-uma-opcao-simples-para-focar-e-aumentar-a-produtividade/" className="dismiss-on-click">
+                  <a target="_blank" rel="noopener noreferrer" href="https://blog.bkappi.com/blog/tecnica-pomodoro-uma-opcao-simples-para-focar-e-aumentar-a-produtividade" className="dismiss-on-click">
                     <MenuItem icon={HelpCircle}>{t("app.learnPomodoro")}</MenuItem>
                   </a>
 
