@@ -1199,6 +1199,197 @@ body[data-theme="light"] .btn-control-sec:hover {
 }
 
 /* ==========================================================================
+   ABOUT DEVELOPER SECTION
+   ========================================================================== */
+.about-section {
+  border-top: 1px solid var(--border-color);
+  background-color: rgba(255, 255, 255, 0.005);
+}
+
+.about-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--bg-card);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 3rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform var(--transition-normal), background-color var(--transition-normal);
+}
+
+.about-card:hover {
+  transform: translateY(-4px);
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-hover);
+}
+
+.about-avatar-wrapper {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.about-avatar {
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  box-shadow: var(--shadow-md);
+  transition: transform var(--transition-normal);
+}
+
+.about-card:hover .about-avatar {
+  transform: scale(1.05);
+}
+
+.about-name {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+  color: var(--text-primary);
+}
+
+.about-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.15rem;
+}
+
+.about-location {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.about-bio {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+  margin-bottom: 1.2rem;
+  max-width: 480px;
+}
+
+.about-quote {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 2.2rem;
+  position: relative;
+  max-width: 480px;
+}
+
+.about-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.8rem;
+  flex-wrap: wrap;
+}
+
+.about-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-fast);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.link-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+/* Portfolio Button Colors */
+.btn-portfolio {
+  background-color: rgba(255, 255, 255, 0.05);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+}
+.btn-portfolio:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+body[data-theme="light"] .btn-portfolio {
+  background-color: #f1f5f9;
+  color: #334155;
+}
+body[data-theme="light"] .btn-portfolio:hover {
+  background-color: #e2e8f0;
+}
+
+/* LinkedIn Button Colors */
+.btn-linkedin {
+  background-color: rgba(14, 118, 168, 0.1);
+  color: #38bdf8;
+  border: 1px solid rgba(14, 118, 168, 0.2);
+}
+.btn-linkedin:hover {
+  background-color: rgba(14, 118, 168, 0.25);
+  color: #38bdf8;
+  transform: translateY(-1px);
+}
+body[data-theme="light"] .btn-linkedin {
+  background-color: #e0f2fe;
+  color: #0369a1;
+  border-color: rgba(3, 105, 161, 0.15);
+}
+body[data-theme="light"] .btn-linkedin:hover {
+  background-color: #bae6fd;
+}
+
+/* Blog Button Colors */
+.btn-blog {
+  background-color: rgba(249, 115, 22, 0.1);
+  color: #fb923c;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+.btn-blog:hover {
+  background-color: rgba(249, 115, 22, 0.25);
+  color: #fb923c;
+  transform: translateY(-1px);
+}
+body[data-theme="light"] .btn-blog {
+  background-color: #ffedd5;
+  color: #c2410c;
+  border-color: rgba(194, 65, 12, 0.15);
+}
+body[data-theme="light"] .btn-blog:hover {
+  background-color: #fed7aa;
+}
+
+@media (max-width: 480px) {
+  .about-card {
+    padding: 2rem 1.5rem;
+  }
+  .about-links {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+  .about-link-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 .footer {

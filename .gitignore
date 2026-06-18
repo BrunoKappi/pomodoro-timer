@@ -39,5 +39,6 @@ graphify-out/
 .geminiignore
 .graphifyignore
 agentsIgnore
-agentsignore
 git
+configFiles
+agentsIgnore
