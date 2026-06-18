@@ -28,3 +28,16 @@ dist/
 node_modules/
 graphify-out/
 .agents/
+
+.env
+.env.local
+.env.development
+.env.production
+
+.antigravityignore
+.claudeignore
+.geminiignore
+.graphifyignore
+agentsIgnore
+agentsignore
+git

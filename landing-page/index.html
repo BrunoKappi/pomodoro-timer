@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO Meta Tags -->
+  <title data-i18n="seo-title">Pomodoro Timer - Boost Your Productivity</title>
+  <meta name="description" data-i18n="seo-desc" content="Boost your focus, manage your time, and track your daily progress with the Pomodoro Timer. Modern interface, detailed reports, multi-language support, and LGPD compliance.">
+  <meta name="keywords" content="pomodoro, timer, productivity, time management, focus, study, work, pomodoro technique">
+  <meta name="author" content="Bruno Kappi">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pomodoro.bkappi.com">
+  <meta property="og:title" data-i18n="seo-title" content="Pomodoro Timer - Boost Your Productivity">
+  <meta property="og:description" data-i18n="seo-desc" content="Boost your focus, manage your time, and track your daily progress with the Pomodoro Timer. Modern interface, detailed reports, multi-language support, and LGPD compliance.">
+  <meta property="og:image" content="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Readme/PomodoroHomePage.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="https://cdn.bkappi.com/ProjectsAssets/BkappiGeneral/bkappiIcon.ico">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Decorative Blurs -->
+  <div class="blur-blob blob-1"></div>
+  <div class="blur-blob blob-2"></div>
+  <div class="blur-blob blob-3"></div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-container">
+      <a href="#" class="logo-link">
+        <div class="logo">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <path d="M12 2v20"></path>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>Pomodoro</span>
+        </div>
+      </a>
+      
+      <nav class="nav" id="main-nav">
+        <ul class="nav-list">
+          <li><a href="#features" class="nav-link" data-i18n="nav-features">Features</a></li>
+          <li><a href="#carousel-section" class="nav-link" data-i18n="nav-tour">Tour</a></li>
+          <li><a href="#mini-timer-section" class="nav-link" data-i18n="nav-timer">Mini Timer</a></li>
+          <li><a href="#faq" class="nav-link" data-i18n="nav-faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <!-- Theme Toggle Button -->
+        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">
+          <!-- Moon Icon (Dark Mode icon, visible in Light Theme) -->
+          <svg class="theme-icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+          <!-- Sun Icon (Light Mode icon, visible in Dark Theme) -->
+          <svg class="theme-icon-light hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <!-- Language Selector -->
+        <div class="lang-selector-wrapper">
+          <select id="lang-select" class="lang-select" aria-label="Change Language">
+            <option value="en" selected>EN</option>
+            <option value="pt">PT</option>
+            <option value="es">ES</option>
+          </select>
+        </div>
+
+        <a href="https://pomodoro.bkappi.com" class="btn btn-primary btn-sm" id="header-cta" data-i18n="header-cta">Get Started</a>
+        <button class="mobile-toggle" id="mobile-menu-toggle" aria-label="Open Menu">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="18" x2="20" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <div class="badge-container">
+          <span class="badge" data-i18n="hero-badge">✨ New &amp; Updated</span>
+        </div>
+        <h1 class="hero-title" data-i18n="hero-title">Master your time. <br><span class="text-gradient">Boost your focus.</span></h1>
+        <p class="hero-subtitle" data-i18n="hero-subtitle">
+          A modern, beautiful, and highly customizable Pomodoro Timer designed to help you achieve your goals in studying, writing, or coding while keeping your mind healthy.
+        </p>
+        <div class="hero-buttons">
+          <a href="https://pomodoro.bkappi.com" class="btn btn-primary btn-lg" id="hero-start-cta" data-i18n="hero-start-cta">Start Focusing</a>
+          <a href="#features" class="btn btn-secondary btn-lg" id="hero-learn-more" data-i18n="hero-learn-more">Learn More</a>
+        </div>
+        <div class="hero-stats-row">
+          <div class="hero-stat-item">
+            <span class="stat-number">100%</span>
+            <span class="stat-label" data-i18n="hero-stat-free">Free &amp; Ad-Free</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-number" data-i18n="hero-stat-offline-val">Offline</span>
+            <span class="stat-label" data-i18n="hero-stat-offline">Works in Browser</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="stat-number">i18n</span>
+            <span class="stat-label" data-i18n="hero-stat-languages">EN, PT, ES Support</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="mockup-wrapper">
+          <div class="mockup-frame">
+            <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Readme/PomodoroHomePage.png" alt="Pomodoro Timer Homepage" class="mockup-image">
+          </div>
+          <!-- Decorative Floating Card -->
+          <div class="floating-card info-card">
+            <div class="floating-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#db524d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            </div>
+            <div>
+              <h4 data-i18n="floating-focus-title">Active Focus</h4>
+              <p data-i18n="floating-focus-time">25:00 minutes</p>
+            </div>
+          </div>
+          <div class="floating-card stats-card">
+            <div class="floating-card-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg>
+            </div>
+            <div>
+              <h4 data-i18n="floating-streak-title">Daily Streak</h4>
+              <p data-i18n="floating-streak-text">5 days in a row! 🔥</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section" id="features">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="features-header-title">Built for Your Productivity</h2>
+        <p class="section-description" data-i18n="features-header-desc">
+          Discover all the advanced tools designed to help you stay on track and optimize your workflow.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: Design Premium -->
+        <div class="feature-card">
+          <div class="feature-icon bg-red">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+              <line x1="8" y1="21" x2="16" y2="21"></line>
+              <line x1="12" y1="17" x2="12" y2="21"></line>
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="feature-1-title">Premium &amp; Responsive Design</h3>
+          <p class="feature-text" data-i18n="feature-1-text">A clean, modern, and beautiful layout that adapts seamlessly to desktop, tablet, and mobile screens. Focus without visual clutter.</p>
+        </div>
+
+        <!-- Feature 2: Temas Claro e Escuro -->
+        <div class="feature-card">
+          <div class="feature-icon bg-orange">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="feature-2-title">Light &amp; Dark Mode</h3>
+          <p class="feature-text" data-i18n="feature-2-text">Easily toggle between a vibrant colorful theme matching active intervals (Focus, Break) and an eye-friendly premium dark theme.</p>
+        </div>
+
+        <!-- Feature 3: Multilíngue -->
+        <div class="feature-card">
+          <div class="feature-icon bg-blue">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="feature-3-title">Multilingual Support (i18n)</h3>
+          <p class="feature-text" data-i18n="feature-3-text">Automatically detects your browser language, offering full, high-quality localization in English, Portuguese, and Spanish.</p>
+        </div>
+
+        <!-- Feature 4: Relatórios de Progresso -->
+        <div class="feature-card">
+          <div class="feature-icon bg-green">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="20" x2="18" y2="10"></line>
+              <line x1="12" y1="20" x2="12" y2="4"></line>
+              <line x1="6" y1="20" x2="6" y2="14"></line>
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="feature-4-title">Progress Reports &amp; Stats</h3>
+          <p class="feature-text" data-i18n="feature-4-text">Track your focused minutes, daily streaks, accessed days, and completed cycles. Synced via Firebase Cloud for logged-in users.</p>
+        </div>
+
+        <!-- Feature 5: Alertas Customizáveis -->
+        <div class="feature-card">
+          <div class="feature-icon bg-purple">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="feature-5-title">Custom Audio Notifications</h3>
+          <p class="feature-text" data-i18n="feature-5-text">Select your favorite alert sound (Bell or Digital) to signal the end of blocks, with dedicated volume controls in settings.</p>
+        </div>
+
+        <!-- Feature 6: Configuração de Intervalos -->
+        <div class="feature-card">
+          <div class="feature-icon bg-pink">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polyline points="12 6 12 12 16 14"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="feature-6-title">Customizable Intervals</h3>
+          <p class="feature-text" data-i18n="feature-6-text">Configure specific lengths for Focus sessions, Short Breaks, and Long Breaks, along with optional automatic cycle starts.</p>
+        </div>
+
+        <!-- Feature 7: Autenticação & LGPD -->
+        <div class="feature-card">
+          <div class="feature-icon bg-teal">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+          </div>
+          <h3 class="feature-title" data-i18n="feature-7-title">Privacy &amp; LGPD Compliance</h3>
+          <p class="feature-text" data-i18n="feature-7-text">Authenticate safely using Google or Email. Control your data easily: export historical logs to JSON or delete your account permanently.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Carousel Section -->
+  <section class="carousel-section" id="carousel-section">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="carousel-header-title">A Closer Look</h2>
+        <p class="section-description" data-i18n="carousel-header-desc">
+          Take a look at the application layouts and see how it fits your productivity routine.
+        </p>
+      </div>
+
+      <div class="carousel-container">
+        <div class="carousel-track-wrapper">
+          <div class="carousel-track" id="carousel-track">
+            <!-- Slide 1 -->
+            <div class="carousel-slide active">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (1).png" alt="Focus Timer Mode" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-1-title">Focus Interface</h3>
+                <p data-i18n="slide-1-text">The main timer workspace featuring a minimalist, zero-distraction layout.</p>
+              </div>
+            </div>
+            <!-- Slide 2 -->
+            <div class="carousel-slide">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (2).png" alt="Short Break Mode" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-2-title">Short Break Mode</h3>
+                <p data-i18n="slide-2-text">A soft transition theme helps you relax and disconnect for a few minutes.</p>
+              </div>
+            </div>
+            <!-- Slide 3 -->
+            <div class="carousel-slide">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (3).png" alt="Long Break Mode" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-3-title">Long Break Mode</h3>
+                <p data-i18n="slide-3-text">After completing four Pomodoro blocks, enjoy a longer break to recharge.</p>
+              </div>
+            </div>
+            <!-- Slide 4 -->
+            <div class="carousel-slide">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (4).png" alt="Custom Intervals" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-4-title">Time Configurations</h3>
+                <p data-i18n="slide-4-text">Adapt the study and rest periods to suit your personal speed and work style.</p>
+              </div>
+            </div>
+            <!-- Slide 5 -->
+            <div class="carousel-slide">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (5).png" alt="Progress Stats" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-5-title">Activity Reports</h3>
+                <p data-i18n="slide-5-text">Beautiful bar charts show historical metrics of daily work and streaks.</p>
+              </div>
+            </div>
+            <!-- Slide 6 -->
+            <div class="carousel-slide">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (6).png" alt="Sound Settings" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-6-title">Languages &amp; Alerts</h3>
+                <p data-i18n="slide-6-text">Select different alert sound effects and switch languages with one simple tap.</p>
+              </div>
+            </div>
+            <!-- Slide 7 -->
+            <div class="carousel-slide">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (7).png" alt="Dark Mode Interface" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-7-title">Comfortable Dark Theme</h3>
+                <p data-i18n="slide-7-text">A darker theme is perfect for preserving eyes in low-light environments.</p>
+              </div>
+            </div>
+            <!-- Slide 8 -->
+            <div class="carousel-slide">
+              <img src="https://cdn.bkappi.com/ProjectsAssets/Pomodoro/Carrossel/Pomodoro (8).png" alt="Privacy Options" class="carousel-image">
+              <div class="carousel-caption">
+                <h3 data-i18n="slide-8-title">User Data Controls (LGPD)</h3>
+                <p data-i18n="slide-8-text">Full transparency tools allow exporting your data or removing your account.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Navigation buttons -->
+        <button class="carousel-btn prev-btn" id="carousel-prev" aria-label="Previous Slide">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button class="carousel-btn next-btn" id="carousel-next" aria-label="Next Slide">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+
+        <!-- Indicators -->
+        <div class="carousel-indicators" id="carousel-indicators">
+          <span class="dot active" data-index="0"></span>
+          <span class="dot" data-index="1"></span>
+          <span class="dot" data-index="2"></span>
+          <span class="dot" data-index="3"></span>
+          <span class="dot" data-index="4"></span>
+          <span class="dot" data-index="5"></span>
+          <span class="dot" data-index="6"></span>
+          <span class="dot" data-index="7"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mini Interactive Timer Section -->
+  <section class="mini-timer-section" id="mini-timer-section">
+    <div class="container mini-timer-container">
+      <div class="mini-timer-info">
+        <h2 class="section-title text-left" data-i18n="timer-header-title">Try it Yourself</h2>
+        <p class="section-description text-left" data-i18n="timer-header-desc">
+          Test drive the timer directly on this landing page. Select a cycle mode, tap start, and see how it works!
+        </p>
+        <ul class="timer-guide-list">
+          <li>
+            <span class="bullet-num">1</span>
+            <div>
+              <strong data-i18n="timer-guide-1-title">Choose the Mode:</strong>
+              <span data-i18n="timer-guide-1-text">Select Focus (25m), Short Break (5m), or Long Break (15m).</span>
+            </div>
+          </li>
+          <li>
+            <span class="bullet-num">2</span>
+            <div>
+              <strong data-i18n="timer-guide-2-title">Start the Time:</strong>
+              <span data-i18n="timer-guide-2-text">Control the playback state and pause the clock whenever you need to.</span>
+            </div>
+          </li>
+          <li>
+            <span class="bullet-num">3</span>
+            <div>
+              <strong data-i18n="timer-guide-3-title">Stay Focused:</strong>
+              <span data-i18n="timer-guide-3-text">Eliminate external distractions and focus on your active project.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="mini-timer-widget">
+        <!-- Tabs -->
+        <div class="timer-tabs">
+          <button class="timer-tab active" id="tab-focus" data-time="1500" data-mode="focus" data-i18n="timer-tab-focus">Focus</button>
+          <button class="timer-tab" id="tab-short" data-time="300" data-mode="short" data-i18n="timer-tab-short">Short Break</button>
+          <button class="timer-tab" id="tab-long" data-time="900" data-mode="long" data-i18n="timer-tab-long">Long Break</button>
+        </div>
+
+        <!-- Clock Interface -->
+        <div class="clock-display-wrapper">
+          <svg class="progress-ring" width="220" height="220">
+            <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.08)" stroke-width="8" fill="transparent" r="96" cx="110" cy="110" />
+            <circle class="progress-ring-fill" id="timer-progress-fill" stroke="#db524d" stroke-width="8" fill="transparent" r="96" cx="110" cy="110" />
+          </svg>
+          <div class="time-display" id="time-display">25:00</div>
+        </div>
+
+        <!-- Timer Controls -->
+        <div class="timer-controls">
+          <button class="btn-control" id="timer-play-pause" aria-label="Start">
+            <svg id="play-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <svg id="pause-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+              <rect x="6" y="4" width="4" height="16"></rect>
+              <rect x="14" y="4" width="4" height="16"></rect>
+            </svg>
+          </button>
+          <button class="btn-control btn-control-sec" id="timer-reset" aria-label="Reset">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Audio notification preview -->
+        <div class="sound-preview">
+          <button class="btn-sound-preview" id="btn-play-sound">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sound-icon">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <span data-i18n="timer-sound-btn">Test alert chime sound</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section" id="faq">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="faq-header-title">Frequently Asked Questions</h2>
+        <p class="section-description" data-i18n="faq-header-desc">
+          Get answers to key questions about the Pomodoro Technique and how the timer works.
+        </p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-1">
+            <span data-i18n="faq-1-q">What is the Pomodoro Technique?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq-1-a">The technique involves dividing work into focused blocks of 25 minutes (called "Pomodoros"), separated by short breaks (usually 5 minutes). After completing four blocks, you take a longer rest of 15 to 30 minutes.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-2">
+            <span data-i18n="faq-2-q">Do I need to pay for stats or reports?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq-2-a">No. The app is 100% free and completely free of ads. Progress reports are stored securely in Firebase so that you can access your statistics from any device, simply by signing in with Google or Email.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-3">
+            <span data-i18n="faq-3-q">How does the application comply with privacy laws (like LGPD)?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq-3-a">We guarantee total privacy and command over your personal records. Under your settings menu, you can request a complete export of your history in JSON format, or request the immediate and permanent deletion of your account and all associated metrics.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question" id="faq-q-4">
+            <span data-i18n="faq-4-q">Will the timer keep working if my screen goes off?</span>
+            <svg class="faq-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <p data-i18n="faq-4-a">The timer utilizes modern web browser APIs. On mobile screens, we recommend keeping the browser open. Alert sounds will trigger at the end of timer cycles, provided audio permissions are active.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner Section -->
+  <section class="cta-banner-section">
+    <div class="container">
+      <div class="cta-banner">
+        <h2 class="cta-title" data-i18n="cta-title">Ready to transform your productivity?</h2>
+        <p class="cta-description" data-i18n="cta-desc">Start focusing right now with our free online web app. No downloads, no complicated setup. Open and start your clock.</p>
+        <a href="https://pomodoro.bkappi.com" class="btn btn-white btn-lg" id="banner-cta" data-i18n="cta-btn">Launch Pomodoro Timer</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <div class="logo">
+          <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            <path d="M12 2v20"></path>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+          <span>Pomodoro</span>
+        </div>
+        <p class="footer-desc" data-i18n="footer-desc">Helping you achieve optimal focus and manage your daily goals stress-free.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 data-i18n="footer-nav-title">Navigation</h4>
+        <ul>
+          <li><a href="#features" data-i18n="nav-features">Features</a></li>
+          <li><a href="#carousel-section" data-i18n="nav-tour">Tour</a></li>
+          <li><a href="#mini-timer-section" data-i18n="nav-timer">Mini Timer</a></li>
+          <li><a href="#faq" data-i18n="nav-faq">FAQ</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-links-group">
+        <h4 data-i18n="footer-dev-title">Developer</h4>
+        <ul>
+          <li><a href="https://myportfolio.bkappi.com/" target="_blank" rel="noopener" data-i18n="footer-portfolio">Portfolio</a></li>
+          <li><a href="https://blog.bkappi.com/" target="_blank" rel="noopener">Blog</a></li>
+          <li><a href="https://github.com/brunokappi" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/brunokappi/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-container">
+        <p data-i18n="footer-copy">&copy; 2026 Pomodoro Timer. Created by Bruno Kappi. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Audio API Synth / Sound for mini-timer -->
+  <audio id="timer-alert-sound" src="data:audio/wav;base64,UklGRl9vT19XQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YT1vT19" preload="auto"></audio>
+
+  <!-- Custom JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
