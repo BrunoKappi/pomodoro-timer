@@ -33,7 +33,7 @@ This Pomodoro Web Application is designed to help you focus on any task you are 
 
 ## 🚀 Live Demo
 
-[Check out the live demo here](https://pomodoro.bkappi.com)
+[Check out the live demo here](https://pomodoro-timer.bkappi.com)
 
 ---
 
