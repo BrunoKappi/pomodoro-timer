@@ -42,3 +42,6 @@ agentsIgnore
 git
 configFiles
 agentsIgnore
+
+# Ignore local knowledge database
+kb_database.md
