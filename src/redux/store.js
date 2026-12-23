@@ -1,11 +1,14 @@
 import { configureStore } from "@reduxjs/toolkit";
-import timerReducer from "./timerSlice";
+import timerReducer, { loadState } from "./timerSlice";
 import { timerService } from "../services/timerService";
+
+const preloadedTimer = loadState();
 
 const store = configureStore({
   reducer: {
     timer: timerReducer,
   },
+  preloadedState: preloadedTimer ? { timer: preloadedTimer } : undefined,
 });
 
 // Registrar mudanças na store usando o timerService

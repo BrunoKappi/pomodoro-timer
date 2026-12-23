@@ -16,12 +16,14 @@ export default function CookieBanner() {
     }
   }, []);
 
-  const handleAccept = () => {
+  const handleAccept = (e) => {
+    e?.stopPropagation();
     localStorage.setItem("cookieConsent", "accepted");
     setVisible(false);
   };
 
-  const handleDecline = () => {
+  const handleDecline = (e) => {
+    e?.stopPropagation();
     localStorage.setItem("cookieConsent", "declined");
     setVisible(false);
   };
@@ -29,7 +31,11 @@ export default function CookieBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 md:left-auto md:max-w-md md:right-4 z-[100] animate-in slide-in-from-bottom-5 duration-300">
+    <div
+      onClick={(e) => e.stopPropagation()}
+      onMouseDown={(e) => e.stopPropagation()}
+      className="fixed bottom-4 left-4 right-4 md:left-auto md:max-w-md md:right-4 z-[100] animate-in slide-in-from-bottom-5 duration-300"
+    >
       <div className="bg-white/95 dark:bg-slate-900/95 backdrop-blur-md p-4 rounded-xl shadow-premium border border-slate-200/80 dark:border-slate-800 text-slate-800 dark:text-slate-200 flex flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex gap-2">

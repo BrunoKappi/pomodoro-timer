@@ -4,9 +4,14 @@ import { useTranslation } from "react-i18next";
 import { Clock, Calendar, Flame, RotateCcw } from "lucide-react";
 import { Title, NoData } from "./common";
 
-const convertMinutesToHours = (minutes) => {
-  const hours = minutes / 60;
-  return hours.toFixed(2);
+const formatFocusedTime = (totalMinutes) => {
+  const minutes = Math.max(0, Math.floor(totalMinutes || 0));
+  const hours = Math.floor(minutes / 60);
+  const mins = minutes % 60;
+  if (hours > 0) {
+    return `${hours}h ${mins}min`;
+  }
+  return `${mins} min`;
 };
 
 const Card = ({ icon: IconComponent, label, value = "--" }) => (
@@ -32,7 +37,7 @@ const CardList = ({ timer }) => {
         <Card
           icon={Clock}
           label={t("report.hoursFocused")}
-          value={convertMinutesToHours(timer?.minutesFocused || 0)}
+          value={formatFocusedTime(timer?.minutesFocused || 0)}
         />
         <Card
           icon={Calendar}
@@ -47,7 +52,7 @@ const CardList = ({ timer }) => {
         <Card 
           icon={RotateCcw} 
           label={t("report.totalPomodoros")} 
-          value={timer?.round || 0} 
+          value={Math.max(0, (timer?.round || 1) - 1)} 
         />
       </div>
     </div>

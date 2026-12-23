@@ -1,7 +1,7 @@
-import React, { useCallback, useEffect } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useTranslation } from "react-i18next";
-import { Play, Square, SkipForward } from "lucide-react";
+import { Play, Square, SkipForward, RotateCcw } from "lucide-react";
 import Progress from "./Progress";
 import { incrementRound, setMode } from "../redux/timerSlice";
 import {
@@ -89,6 +89,7 @@ const Timer = () => {
   const {
     mode,
     round,
+    longBreakInterval,
     modes,
     tickingSound,
     tickingVolume,
@@ -100,6 +101,7 @@ const Timer = () => {
 
   const { ticking, start, stop, reset, timeLeft, progress } =
     useCountdown({
+      mode,
       minutes: modes[mode].time,
       onStart: () => {
         updateFavicon(mode);
@@ -130,11 +132,11 @@ const Timer = () => {
 
   const jumpTo = useCallback(
     (id) => {
-      reset();
+      reset(modes[id].time);
       updateFavicon(id);
       dispatch(setMode(id));
     },
-    [dispatch, reset]
+    [dispatch, modes, reset]
   );
 
   useEffect(() => {
@@ -157,7 +159,7 @@ const Timer = () => {
     alarmAudio.setVolume(alarmVolume);
   }, [alarmVolume]);
 
-  const next = useCallback(() => {
+  const next = useCallback((completed = true) => {
     switch (mode) {
       case LONG_BREAK:
       case SHORT_BREAK:
@@ -166,34 +168,40 @@ const Timer = () => {
           start();
         }
         break;
-      default:
-        jumpTo(SHORT_BREAK);
-        dispatch(incrementRound());
+      default: {
+        const shouldLongBreak =
+          longBreakInterval > 0 && round % longBreakInterval === 0;
+        const nextBreakMode = shouldLongBreak ? LONG_BREAK : SHORT_BREAK;
+        jumpTo(nextBreakMode);
+        if (completed) {
+          dispatch(incrementRound());
+        }
         if (autoBreaks) {
           start();
         }
         break;
+      }
     }
-  }, [dispatch, jumpTo, mode, autoPomodoros, autoBreaks, start]);
+  }, [dispatch, jumpTo, mode, round, longBreakInterval, autoPomodoros, autoBreaks, start]);
+
+  const [pendingAction, setPendingAction] = useState(null);
 
   const confirmAction = useCallback(
     (cb) => {
-      let allowed = true;
-      if (ticking) {
-        stop();
-        allowed = confirm(t("app.confirmEarly"));
-        start();
-      }
-
-      if (allowed) {
+      if (ticking || timeLeft < modes[mode].time * 60) {
+        if (ticking) {
+          stop();
+        }
+        setPendingAction(() => cb);
+      } else {
         cb();
       }
     },
-    [start, stop, ticking, t]
+    [stop, ticking, timeLeft, modes, mode]
   );
 
   const confirmNext = useCallback(() => {
-    confirmAction(next);
+    confirmAction(() => next(false));
   }, [confirmAction, next]);
 
   const confirmJump = useCallback(
@@ -250,18 +258,62 @@ const Timer = () => {
         </div>
 
         <div className="flex items-center justify-between mt-6">
-          <div className="w-12 h-12" />
+          <button
+            type="button"
+            onClick={() => reset(modes[mode].time)}
+            aria-label="Reset timer"
+            title="Resetar fase atual"
+            className="flex items-center justify-center w-12 h-12 rounded-xl text-white hover:bg-white/10 active:scale-95 transition-all duration-200"
+          >
+            <RotateCcw className="w-5 h-5" />
+          </button>
           <PrimaryButton
             active={ticking}
             onClick={toggleTimer}
             textStyle={modeColors[mode] || "text-pomodoro"}
           />
           <NextButton
-            show={ticking}
+            show={true}
             onClick={confirmNext}
           />
         </div>
       </div>
+
+      {pendingAction && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+          onClick={() => setPendingAction(null)}
+        >
+          <div
+            className="bg-white dark:bg-slate-900 rounded-2xl p-6 max-w-sm w-full shadow-xl border border-slate-200 dark:border-slate-800 text-left"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <p className="text-sm font-medium text-slate-800 dark:text-slate-100 mb-5">
+              {t("app.confirmEarly")}
+            </p>
+            <div className="flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setPendingAction(null)}
+                className="px-4 py-2 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              >
+                Cancelar
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const action = pendingAction;
+                  setPendingAction(null);
+                  action();
+                }}
+                className="px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition-opacity"
+              >
+                Confirmar
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       
       <div className="text-center mt-6">
         <div className="text-sm font-semibold tracking-wider uppercase text-white/60 mb-1">
